@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+
+# Builds (the built interface in backend/aml_intel/web IS committed: the app serves it)
+build/
+dist/
+dist_windows/
+*.exe
+*_update.zip
+
+# Data, keys and anything that could hold customer information - never in version control
+*.sqlite3
+*.sqlite3-*
+keystore.json
+secrets/
+.env
+diagnostics/
+data/
+# Required, static reference assets only.
+!backend/aml_intel/data/
+backend/aml_intel/data/*
+!backend/aml_intel/data/registries.json
+!backend/aml_intel/data/quick_search.html
+*.log
+
+# Large media (keep presentation videos outside the repository or use Git LFS)
+*.mp4
