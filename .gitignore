@@ -14,7 +14,7 @@ dist_windows/
 *.exe
 *_update.zip
 
-# Data, keys and anything that could hold customer information - never in version control
+# Data, keys and anything that could hold customer information — never in version control
 *.sqlite3
 *.sqlite3-*
 keystore.json

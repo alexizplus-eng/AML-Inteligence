@@ -1,0 +1,14 @@
+# AML Intelligence 1.0 — runtime dependencies (tested versions in brackets)
+fastapi>=0.115,<1            # local API server            [0.166.0]
+uvicorn>=0.30,<1             # ASGI server                 [0.54.0]
+python-multipart>=0.0.9      # file uploads                [0.0.32]
+pypdfium2>=4.30,<6           # PDF text, rendering, highlight  [5.14.0]
+pillow>=10                   # page images, logo           [13.0]
+cryptography>=42             # encryption at rest          [50.0]
+reportlab>=4,<6              # PDF reports, demo report    [5.0.1]
+openpyxl>=3.1,<4             # Excel reports / bulk import [3.1.5]
+python-docx>=1.1,<2          # Word reports                [1.2.0]
+defusedxml>=0.7,<1           # safe RSS parsing            [0.7.1]
+anyascii>=0.3,<1             # transliteration, all scripts [0.3.3]
+truststore>=0.10,<1; sys_platform == "win32"   # Windows certificate store for EU and FINMA downloads
+segno>=1.6,<2                # QR code for two-factor set-up (web version) [1.6.6]

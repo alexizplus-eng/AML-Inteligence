@@ -1,0 +1,15 @@
+# HTTPS front door for AML Intelligence. Caddy obtains and renews the certificate automatically (Let's Encrypt).
+{
+	email {$ACME_EMAIL}
+}
+
+{$AML_DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 60MB
+	}
+	reverse_proxy app:8080
+	header {
+		-Server
+	}
+}

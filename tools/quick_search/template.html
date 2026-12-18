@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing is loaded from the internet and nothing is sent anywhere by this page itself: it only builds links you open yourself. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AML Quick Search — manual search tool</title>
+<style>
+  :root { --red: #d91624; --ink: #111827; --muted: #5b6474; --line: #e3e6ec; --bg: #f5f6f8; --card: #fff; --ok: #0f7b3f; --warn: #9a6200; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #0f172a; color: #fff; padding: 14px 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  header .mark { width: 34px; height: 34px; border-radius: 8px; background: var(--red); display: grid; place-items: center; font-weight: 700; }
+  header h1 { font-size: 18px; margin: 0; }
+  .banner { background: #fff4d6; border-bottom: 1px solid #f0d58a; color: #5a4100; padding: 10px 22px; font-weight: 600; }
+  main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  h3 { font-size: 14px; margin: 14px 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  input[type=text], input[type=date], select { width: 100%; padding: 8px 10px; border: 1px solid #c9ced8; border-radius: 8px; font: inherit; background: #fff; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .seg label { display: inline-flex; gap: 6px; align-items: center; color: var(--ink); font-weight: 500; margin-right: 14px; }
+  button { font: inherit; border: 1px solid #c9ced8; background: #fff; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button.primary { background: var(--red); color: #fff; border-color: var(--red); font-weight: 600; }
+  .muted { color: var(--muted); } .small { font-size: 12.5px; } .tiny { font-size: 11.5px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 6px; text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .wrap { overflow-x: auto; }
+  a.l { display: inline-block; padding: 3px 8px; border: 1px solid #c9ced8; border-radius: 6px; color: #1d4ed8; text-decoration: none; white-space: nowrap; font-size: 12.5px; }
+  a.l:hover { background: #eef3ff; } a.l.done { background: #e8f6ee; border-color: #9bd3b3; color: var(--ok); }
+  a.l.done::after { content: " ✓"; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid; }
+  .ok { color: var(--ok); border-color: #9bd3b3; background: #ecf8f1; } .warn { color: var(--warn); border-color: #f0d58a; background: #fff8e6; }
+  .q { font-family: Consolas, "Courier New", monospace; font-size: 11.5px; color: var(--muted); word-break: break-word; }
+  .list a.l { margin: 3px 6px 3px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 24px; }
+  .hidden { display: none; }
+  body.embedded header { display: none; }
+  @media print { header, .banner, #form, button { display: none !important; } body { background: #fff; } .card { border: 0; } }
+</style>
+</head>
+<body>
+<header><div class="mark" aria-hidden="true">A</div><h1>AML Quick Search</h1><span class="small" style="opacity:.8">One-click manual searches for a name — works in any browser, even when the main application is blocked.</span></header>
+<div class="banner" id="banner" role="note">Manual search tool – no automatic screening, nothing is saved. You open each search yourself; review and record what you find in the case file. No result does not mean “clear”.</div>
+<main>
+  <section class="card" id="form" aria-label="Search details">
+    <h2>Who are you searching?</h2>
+    <div class="grid">
+      <div><label for="name">Full name (person or company) *</label><input type="text" id="name" maxlength="160" autocomplete="off" placeholder="e.g. Jane Example-Fictional"></div>
+      <div><label for="dob">Date of birth (individuals, optional)</label><input type="date" id="dob"></div>
+      <div><label for="filter">Country — type to filter</label><input type="text" id="filter" autocomplete="off" placeholder="e.g. Cyprus, BVI, Delaware">
+        <select id="country" aria-label="Country" style="margin-top:6px"></select></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="seg" role="radiogroup" aria-label="Subject type"><label><input type="radio" name="type" value="individual" checked> Individual</label><label><input type="radio" name="type" value="company"> Company</label></div>
+      <label style="display:inline-flex;gap:6px;align-items:center;color:var(--ink);font-weight:500;margin:0"><input type="checkbox" id="addYear"> add year of birth to web searches</label>
+      <label style="display:inline-flex;gap:6px;align-items:center;color:var(--ink);font-weight:500;margin:0"><input type="checkbox" id="addCountry"> add country name to web searches</label>
+      <span style="flex:1"></span>
+      <button class="primary" id="go">Build searches</button><button id="clear">Clear</button>
+    </div>
+    <p class="tiny muted" style="margin:10px 0 0">Searches open in new tabs on the search engines’ and registries’ own websites; whatever you type there is subject to their privacy terms. Use fictional names when testing. This page stores nothing — closing it forgets everything.</p>
+  </section>
+
+  <div id="out" class="hidden">
+    <section class="card">
+      <div class="row"><h2 style="margin:0" id="title"></h2><span style="flex:1"></span>
+        <button id="copyName">Copy name</button><button id="copyLog">Copy search log</button><button onclick="window.print()">Print</button></div>
+      <p class="small muted" id="summary" style="margin:6px 0 0"></p>
+    </section>
+
+    <section class="card"><h2>Web search engines</h2>
+      <p class="small muted" style="margin-top:0">Each button opens one engine with the name in quotes plus the topic keywords. Baidu and Yandex use <span class="q">|</span> for OR. Keyword translations were prepared for this tool — ask a native speaker to review them.</p>
+      <div class="wrap"><table id="engines"></table></div></section>
+
+    <section class="card"><h2>Official sanctions lists</h2>
+      <p class="small muted" style="margin-top:0">These official search pages cannot be pre-filled — press <b>Copy name</b> and paste it into the search box.</p>
+      <div class="list" id="sanctions"></div></section>
+
+    <section class="card"><h2>Sanctions, PEP, LEI and leak databases</h2><div class="list" id="dbs"></div>
+      <p class="tiny muted">OpenSanctions: free to browse; using it inside a business for screening needs their commercial licence. OpenCorporates: website search; API use for business is paid.</p></section>
+
+    <section class="card"><h2>Company registry</h2><div id="registry"></div></section>
+  </div>
+</main>
+<footer>AML Quick Search · part of AML Intelligence __VERSION__ · addresses checked __CHECKED__ · made by AML (Alexander W. Boyiadji)</footer>
+
+<script>
+"use strict";
+const DATA = /*__DATA__*/null;
+const ENGINES = [
+  ['Google', 'https://www.google.com/search', 'q', 'OR'], ['Bing', 'https://www.bing.com/search', 'q', 'OR'],
+  ['DuckDuckGo', 'https://duckduckgo.com/', 'q', 'OR'], ['Yahoo', 'https://search.yahoo.com/search', 'p', 'OR'],
+  ['Yandex', 'https://yandex.com/search/', 'text', '|'], ['Baidu', 'https://www.baidu.com/s', 'wd', '|'],
+  ['Startpage', 'https://www.startpage.com/sp/search', 'query', 'OR'], ['Qwant', 'https://www.qwant.com/', 'q', 'OR'],
+];
+const TOPICS = {
+  individual: [['name', 'Name only'], ['crime', 'Adverse media — financial crime'], ['legal', 'Adverse media — arrests, charges, fines'], ['pep', 'PEP / public office'], ['sanctions', 'Sanctions']],
+  company: [['name', 'Name only'], ['crime', 'Adverse media — financial crime'], ['legal', 'Adverse media — charges, fines'], ['ownership', 'Ownership & control'], ['sanctions', 'Sanctions']],
+};
+const SANCTIONS = [
+  ['OFAC Sanctions List Search (US Treasury)', 'https://sanctionssearch.ofac.treas.gov/'],
+  ['UK Sanctions List search (FCDO)', 'https://search-uk-sanctions-list.service.gov.uk/'],
+  ['EU Sanctions Map (European Union)', 'https://www.sanctionsmap.eu/'],
+  ['UN Security Council Consolidated List', 'https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list'],
+];
+const $ = id => document.getElementById(id);
+// Inside AML Intelligence (served by the app, shown in a frame) each opened search is reported to the app for its audit trail.
+// Opened from disk by double-click there is no parent page and nothing is reported or saved.
+const EMBED = window.parent !== window && /^https?:$/.test(location.protocol);
+const opened = new Set();
+let state = null;
+
+function cleanName(s) { return (s || '').replace(/["\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160); }
+function term(t) { return /\s/.test(t) ? '"' + t + '"' : t; }
+function query(name, kws, op, extra) {
+  let q = '"' + name + '"';
+  if (extra) q += ' ' + extra;
+  if (kws && kws.length) q += ' (' + kws.map(term).join(' ' + op + ' ') + ')';
+  return q;
+}
+function url(base, key, q) { const u = new URL(base); u.searchParams.set(key, q); return u.toString(); }
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+  for (const k of kids) e.append(k);
+  return e;
+}
+function link(text, href, title) {
+  const a = el('a', { class: 'l', href, target: '_blank', rel: 'noopener noreferrer', text, title: title || href });
+  a.addEventListener('click', () => {
+    opened.add(text + ' — ' + href); a.classList.add('done');
+    if (EMBED && state) window.parent.postMessage({ type: 'aml-qs-open', label: text, url: href, name: state.name, kind: state.type, country: state.c ? state.c.code : null }, location.origin);
+  });
+  return a;
+}
+
+function countries() {
+  const sel = $('country'), f = $('filter').value.trim().toLowerCase();
+  const keep = sel.value;
+  sel.innerHTML = '';
+  sel.append(el('option', { value: '', text: '— not specified —' }));
+  for (const c of DATA.countries) {
+    if (f && !(c.name.toLowerCase().includes(f) || c.code.toLowerCase() === f || (c.aka || '').toLowerCase().includes(f))) continue;
+    sel.append(el('option', { value: c.code, text: c.name + (c.registry ? (c.registry.status === 'verified' ? '' : ' (registry to verify)') : '') }));
+  }
+  if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
+  else if (f && sel.options.length > 1) sel.selectedIndex = 1;      // typing selects the first match
+}
+
+function build() {
+  const name = cleanName($('name').value);
+  if (!name) { $('name').focus(); $('name').setAttribute('aria-invalid', 'true'); return; }
+  $('name').removeAttribute('aria-invalid');
+  const type = document.querySelector('input[name=type]:checked').value;
+  const code = $('country').value;
+  const c = DATA.countries.find(x => x.code === code) || null;
+  const dob = $('dob').value;
+  const extras = [];
+  if ($('addYear').checked && dob && type === 'individual') extras.push(dob.slice(0, 4));
+  if ($('addCountry').checked && c) extras.push('"' + c.search_name + '"');
+  const langs = ['en', ...((c && c.langs) || []).filter(l => l !== 'en')];
+  state = { name, type, c, dob, langs, at: new Date().toISOString() };
+  opened.clear();
+
+  $('title').textContent = name + ' — ' + (type === 'individual' ? 'individual' : 'company');
+  $('summary').textContent = [c ? 'Country: ' + c.name : 'Country not specified', dob && type === 'individual' ? 'Date of birth: ' + dob : '',
+    'Keyword languages: ' + langs.map(l => DATA.lang_names[l] || l).join(', '), 'Built ' + new Date().toLocaleString()].filter(Boolean).join(' · ');
+
+  // search engines
+  const t = $('engines'); t.innerHTML = '';
+  const head = el('tr', {}, el('th', { text: 'Topic' }), el('th', { text: 'Language' }));
+  ENGINES.forEach(e => head.append(el('th', { text: e[0] })));
+  t.append(el('thead', {}, head));
+  const body = el('tbody');
+  for (const [topic, label] of TOPICS[type]) {
+    for (const lang of (topic === 'name' ? ['en'] : langs)) {
+      const kws = topic === 'name' ? [] : ((DATA.keywords[topic] || {})[lang] || []);
+      if (topic !== 'name' && !kws.length) continue;
+      const tr = el('tr', {}, el('td', {}, el('b', { text: label }), el('div', { class: 'q', text: query(name, kws, 'OR', extras.join(' ')) })),
+        el('td', { class: 'small', text: topic === 'name' ? '—' : (DATA.lang_names[lang] || lang) }));
+      for (const [ename, base, key, op] of ENGINES) tr.append(el('td', {}, link(ename, url(base, key, query(name, kws, op, extras.join(' '))), ename + ': ' + label + ' (' + lang + ')')));
+      body.append(tr);
+    }
+  }
+  t.append(body);
+
+  // sanctions lists
+  const s = $('sanctions'); s.innerHTML = '';
+  SANCTIONS.forEach(([n, u]) => s.append(link(n, u)));
+
+  // databases
+  const d = $('dbs'); d.innerHTML = '';
+  const enc = encodeURIComponent(name);
+  d.append(link('OpenSanctions (website search)', 'https://www.opensanctions.org/search/?q=' + enc));
+  d.append(link('GLEIF — LEI search', 'https://search.gleif.org/#/search/simpleSearch=' + enc));
+  d.append(link('ICIJ Offshore Leaks', 'https://offshoreleaks.icij.org/search?q=' + enc));
+  d.append(link('OpenCorporates', 'https://opencorporates.com/companies?q=' + enc));
+  d.append(link('IOSCO I-SCAN — regulator warnings', 'https://www.iosco.org/i-scan/'));
+  d.append(link('UK FCA Warning List / Register', 'https://register.fca.org.uk/s/search?predefined=U&q=' + enc));
+
+  // registry
+  const r = $('registry'); r.innerHTML = '';
+  if (!c) r.append(el('p', { class: 'muted', text: 'Choose a country above to see its official company registry.' }));
+  else if (c.registry) {
+    const g = c.registry;
+    r.append(el('div', { class: 'row' }, el('b', { text: g.name }), el('span', { class: 'badge ' + (g.status === 'verified' ? 'ok' : 'warn'), text: g.status === 'verified' ? 'address verified ' + DATA.checked : 'address to verify' })));
+    const links = el('div', { class: 'list', style: 'margin-top:6px' });
+    if (g.search_url) links.append(link('Search “' + name + '” on the registry', g.search_url.replace('{q}', enc)));
+    links.append(link('Open the official registry', g.url));
+    if (c.eu) links.append(link('EU e-Justice — find a company in EU registers', 'https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu_en'));
+    r.append(links);
+    if (!g.search_url) r.append(el('p', { class: 'small', text: 'This registry cannot be pre-filled: press “Copy name” above and paste the name into the registry’s search box.' }));
+    if (g.notes) r.append(el('p', { class: 'small muted', text: g.notes }));
+    r.append(el('p', { class: 'tiny muted', text: 'Source: ' + g.source + (g.status !== 'verified' ? ' — confirm this is the official site before relying on it.' : '') }));
+  } else {
+    r.append(el('p', { class: 'small', text: 'The official registry address for ' + c.name + ' has not been verified in this tool yet, so no address is shown (addresses are never guessed).' }));
+    const links = el('div', { class: 'list' });
+    links.append(link('Find the official registry (Google)', url('https://www.google.com/search', 'q', 'official company register search "' + c.search_name + '"')));
+    links.append(link('GLEIF — LEI search', 'https://search.gleif.org/#/search/simpleSearch=' + enc));
+    links.append(link('OpenCorporates', 'https://opencorporates.com/companies?q=' + enc));
+    r.append(links);
+  }
+  if (c && c.code === 'US') r.append(el('p', { class: 'small', text: 'US companies are registered by state — choose the state (e.g. “United States — Delaware”) in the country list.' }));
+  $('out').classList.remove('hidden');
+  $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copy(text) {
+  const done = () => { const b = document.activeElement; if (b && b.tagName === 'BUTTON') { const o = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = o, 1400); } };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+  else fallback(text, done);
+}
+function fallback(text, done) { const ta = el('textarea', {}); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand('copy'); done(); } finally { ta.remove(); } }
+
+function prefill(d) {
+  $('name').value = cleanName(d.name);
+  $('dob').value = /^\d{4}-\d{2}-\d{2}$/.test(d.dob || '') ? d.dob : '';
+  const r = document.querySelector('input[name=type][value=' + (d.kind === 'company' ? 'company' : 'individual') + ']'); if (r) r.checked = true;
+  $('filter').value = (d.country || '').slice(0, 60); countries();
+  if ($('name').value) build();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  countries();
+  if (EMBED) {
+    document.body.classList.add('embedded');
+    $('banner').textContent = 'Manual search tool – no automatic screening. Each search you open here is recorded in the AML Intelligence audit trail (who, when, which site, what was searched); nothing else is saved. Review and record what you find in the case file. No result does not mean “clear”.';
+    window.addEventListener('message', e => {
+      if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.type !== 'aml-qs-prefill') return;
+      prefill(e.data);
+    });
+    window.parent.postMessage({ type: 'aml-qs-ready' }, location.origin);
+  }
+  $('filter').addEventListener('input', countries);
+  $('go').addEventListener('click', build);
+  $('name').addEventListener('keydown', e => { if (e.key === 'Enter') build(); });
+  $('clear').addEventListener('click', () => { ['name', 'dob', 'filter'].forEach(i => $(i).value = ''); countries(); $('out').classList.add('hidden'); opened.clear(); state = null; });
+  $('copyName').addEventListener('click', () => state && copy(state.name));
+  $('copyLog').addEventListener('click', () => {
+    if (!state) return;
+    const lines = ['AML Quick Search — manual search log (nothing was saved by the tool)', 'Name: ' + state.name, 'Type: ' + state.type,
+      'Country: ' + (state.c ? state.c.name : 'not specified'), 'Built: ' + state.at, '', 'Searches opened (' + opened.size + '):', ...[...opened].map(x => '- ' + x),
+      '', 'No result does not mean clear. Record the analyst’s conclusion and evidence in the case file.'];
+    copy(lines.join('\n'));
+  });
+});
+</script>
+</body>
+</html>

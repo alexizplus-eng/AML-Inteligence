@@ -1,0 +1,4550 @@
+{
+ "checked": "2026-12-13",
+ "note": "Registry directory for AML Intelligence. status: verified / to_verify / not_verified. Addresses are never guessed: not_verified jurisdictions have no address. API, fee and UBO-register details are completed in Stage 3.",
+ "jurisdictions": [
+  {
+   "code": "AF",
+   "name": "Afghanistan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AL",
+   "name": "Albania",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "DZ",
+   "name": "Algeria",
+   "languages": [
+    "ar",
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AS",
+   "name": "American Samoa",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AD",
+   "name": "Andorra",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AO",
+   "name": "Angola",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AI",
+   "name": "Anguilla",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AQ",
+   "name": "Antarctica",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AG",
+   "name": "Antigua and Barbuda",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AR",
+   "name": "Argentina",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AM",
+   "name": "Armenia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AW",
+   "name": "Aruba",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
+   "languages": [
+    "de"
+   ],
+   "eu_eea": true,
+   "registry_name": "Österreichisches Firmenbuch (Official Business Register)",
+   "official_url": "https://www.justiz.gv.at/service/datenbanken/firmenbuch/firmenbuchabfrage.2c9484852308c2a601240b693e1c0860.de.html",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Searches through the Firmenbuch are paid.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AZ",
+   "name": "Azerbaijan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BS",
+   "name": "Bahamas",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BH",
+   "name": "Bahrain",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BD",
+   "name": "Bangladesh",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BB",
+   "name": "Barbados",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BY",
+   "name": "Belarus",
+   "languages": [
+    "ru"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "languages": [
+    "fr",
+    "nl"
+   ],
+   "eu_eea": true,
+   "registry_name": "Crossroads Bank for Enterprises (KBO / BCE) — public search",
+   "official_url": "https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=en",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Free public search.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BZ",
+   "name": "Belize",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Belize Companies and Corporate Affairs Registry (BCCAR)",
+   "official_url": "https://bccar.bz/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "BCCAR site as listed by the ITU WSIS project page; BCCAR sits under the Belize FSC",
+   "notes": "Public entity search in the Online Business Registry System (OBRS).",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BJ",
+   "name": "Benin",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BM",
+   "name": "Bermuda",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BT",
+   "name": "Bhutan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BO",
+   "name": "Bolivia",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BQ",
+   "name": "Bonaire, Sint Eustatius and Saba",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BA",
+   "name": "Bosnia and Herzegovina",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BW",
+   "name": "Botswana",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BV",
+   "name": "Bouvet Island",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BR",
+   "name": "Brazil",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IO",
+   "name": "British Indian Ocean Territory",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BN",
+   "name": "Brunei Darussalam",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "languages": [
+    "bg"
+   ],
+   "eu_eea": true,
+   "registry_name": "Commercial Register (Registry Agency)",
+   "official_url": "https://portal.registryagency.bg",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Bulgarian interface.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BF",
+   "name": "Burkina Faso",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BI",
+   "name": "Burundi",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CV",
+   "name": "Cabo Verde",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KH",
+   "name": "Cambodia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CM",
+   "name": "Cameroon",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KY",
+   "name": "Cayman Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Cayman Islands General Registry — online registry",
+   "official_url": "https://www.registry.gov.ky/bicwfs/webui",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "registry.gov.ky (official)",
+   "notes": "Account required (Cayman eGov registration); search reports are paid. Beneficial ownership is not public.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CF",
+   "name": "Central African Republic",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TD",
+   "name": "Chad",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CL",
+   "name": "Chile",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CN",
+   "name": "China",
+   "languages": [
+    "zh"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CX",
+   "name": "Christmas Island",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CC",
+   "name": "Cocos (Keeling) Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CO",
+   "name": "Colombia",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KM",
+   "name": "Comoros",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CG",
+   "name": "Congo",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CD",
+   "name": "Congo, The Democratic Republic of the",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CK",
+   "name": "Cook Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CR",
+   "name": "Costa Rica",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "HR",
+   "name": "Croatia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Sudski registar (Court Register)",
+   "official_url": "https://sudreg.pravosudje.hr/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CU",
+   "name": "Cuba",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CW",
+   "name": "Curaçao",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "languages": [
+    "el",
+    "tr"
+   ],
+   "eu_eea": true,
+   "registry_name": "Department of Registrar of Companies and Intellectual Property",
+   "official_url": "https://www.companies.gov.cy/en/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "Official department website (companies.gov.cy); the e-Justice list still shows the older mcit.gov.cy address",
+   "notes": "Company search and certificates (partly paid).",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Public Register (Commercial Register)",
+   "official_url": "https://or.justice.cz/ias/ui/rejstrik",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Free search, Czech interface.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CI",
+   "name": "Côte d'Ivoire",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "DK",
+   "name": "Denmark",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Central Business Register (CVR) — Danish Business Authority",
+   "official_url": "https://datacvr.virk.dk/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Free search.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "DJ",
+   "name": "Djibouti",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "DM",
+   "name": "Dominica",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "DO",
+   "name": "Dominican Republic",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "EC",
+   "name": "Ecuador",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "EG",
+   "name": "Egypt",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SV",
+   "name": "El Salvador",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GQ",
+   "name": "Equatorial Guinea",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ER",
+   "name": "Eritrea",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Äriregister (Commercial Register)",
+   "official_url": "https://ariregister.rik.ee/eng",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Free basic search in English.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SZ",
+   "name": "Eswatini",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ET",
+   "name": "Ethiopia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "FK",
+   "name": "Falkland Islands (Malvinas)",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "FO",
+   "name": "Faroe Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "FJ",
+   "name": "Fiji",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Finnish Patent and Registration Office (Trade Register)",
+   "official_url": "https://www.prh.fi/en/index.html",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": true,
+   "registry_name": "Registre du Commerce et des Sociétés (Infogreffe)",
+   "official_url": "https://www.infogreffe.com/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Extracts are paid.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GF",
+   "name": "French Guiana",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PF",
+   "name": "French Polynesia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TF",
+   "name": "French Southern Territories",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GA",
+   "name": "Gabon",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GM",
+   "name": "Gambia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GE",
+   "name": "Georgia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "languages": [
+    "de"
+   ],
+   "eu_eea": true,
+   "registry_name": "Handelsregister (Business Register)",
+   "official_url": "https://www.handelsregister.de/rp_web/welcome.do?language=en",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Also: Unternehmensregister https://www.unternehmensregister.de/ureg/",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GH",
+   "name": "Ghana",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GI",
+   "name": "Gibraltar",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GR",
+   "name": "Greece",
+   "languages": [
+    "el"
+   ],
+   "eu_eea": true,
+   "registry_name": "General Commercial Registry (G.E.MI.)",
+   "official_url": "http://www.businessportal.gr/home/index_en",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Address listed by e-Justice uses http.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GL",
+   "name": "Greenland",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GD",
+   "name": "Grenada",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GP",
+   "name": "Guadeloupe",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GU",
+   "name": "Guam",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GT",
+   "name": "Guatemala",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GG",
+   "name": "Guernsey",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Guernsey Registry — company searches",
+   "official_url": "https://guernseyregistry.com/article/155035/Company-Searches",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "guernseyregistry.com (official)",
+   "notes": "Search on the Online Services Portal without logging in; shareholder information is not kept by the Registry.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GN",
+   "name": "Guinea",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GW",
+   "name": "Guinea-Bissau",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GY",
+   "name": "Guyana",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "HT",
+   "name": "Haiti",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "HM",
+   "name": "Heard Island and McDonald Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "VA",
+   "name": "Holy See (Vatican City State)",
+   "languages": [
+    "it"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "HN",
+   "name": "Honduras",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "HK",
+   "name": "Hong Kong",
+   "languages": [
+    "zh"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Company information system (e-cegjegyzek)",
+   "official_url": "https://occsz.e-cegjegyzek.hu/info/page/ceginfo",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IS",
+   "name": "Iceland",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Register of Enterprises (RSK)",
+   "official_url": "https://www.rsk.is/english/individuals/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IN",
+   "name": "India",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ID",
+   "name": "Indonesia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IR",
+   "name": "Iran",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IQ",
+   "name": "Iraq",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Companies Registration Office (CRO)",
+   "official_url": "https://www.cro.ie/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IM",
+   "name": "Isle of Man",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Isle of Man Companies Registry — company search",
+   "official_url": "https://services.gov.im/ded/services/companiesregistry/companysearch.iom",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "Isle of Man Government document (gov.im) giving this address",
+   "notes": "If the address has moved, start from gov.im → Companies Registry.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IL",
+   "name": "Israel",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "languages": [
+    "it"
+   ],
+   "eu_eea": true,
+   "registry_name": "Registro delle imprese (Business Register)",
+   "official_url": "https://italianbusinessregister.it",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Documents are paid.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "JM",
+   "name": "Jamaica",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "JP",
+   "name": "Japan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "JE",
+   "name": "Jersey",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Jersey Registry — Jersey Financial Services Commission",
+   "official_url": "https://www.jerseyfsc.org/registry/search",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "jerseyfsc.org (official)",
+   "notes": "Free entity search; documents are paid.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "JO",
+   "name": "Jordan",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "languages": [
+    "ru"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KE",
+   "name": "Kenya",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Business Registration Service (BRS)",
+   "official_url": "https://brs.go.ke/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "brs.go.ke (official)",
+   "notes": "Official searches are made through eCitizen (account and fee).",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KI",
+   "name": "Kiribati",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KW",
+   "name": "Kuwait",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KG",
+   "name": "Kyrgyzstan",
+   "languages": [
+    "ru"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LA",
+   "name": "Laos",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Register of Enterprises of the Republic of Latvia",
+   "official_url": "https://www.ur.gov.lv/en/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LB",
+   "name": "Lebanon",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LS",
+   "name": "Lesotho",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LR",
+   "name": "Liberia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LY",
+   "name": "Libya",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LI",
+   "name": "Liechtenstein",
+   "languages": [
+    "de"
+   ],
+   "eu_eea": true,
+   "registry_name": "Handelsregister (Commercial Register) — Office of Justice",
+   "official_url": "https://handelsregister.li/cr-portal/suche/suche.xhtml",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Register of Legal Entities (Registrų centras)",
+   "official_url": "https://www.registrucentras.lt",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "languages": [
+    "fr",
+    "de"
+   ],
+   "eu_eea": true,
+   "registry_name": "Luxembourg Business Registers (RCS)",
+   "official_url": "https://www.lbr.lu",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MO",
+   "name": "Macao",
+   "languages": [
+    "zh"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MG",
+   "name": "Madagascar",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MW",
+   "name": "Malawi",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MV",
+   "name": "Maldives",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ML",
+   "name": "Mali",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MT",
+   "name": "Malta",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Malta Business Registry",
+   "official_url": "https://mbr.mt/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MH",
+   "name": "Marshall Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Registrar of Corporations — International Registries, Inc. (IRI)",
+   "official_url": "https://www.register-iri.com/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "register-iri.com (registrar’s own site)",
+   "notes": "Non-resident entities are administered through IRI / The Trust Company of the Marshall Islands.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MQ",
+   "name": "Martinique",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MR",
+   "name": "Mauritania",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MU",
+   "name": "Mauritius",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Corporate and Business Registration Department (CBRD) — online search",
+   "official_url": "https://onlinesearch.mns.mu",
+   "search_url_pattern": null,
+   "status": "to_verify",
+   "source": "org-id.guide and registry guides (2026)",
+   "notes": "Directors and shareholders are not released without authorisation; Global Business Companies are licensed by the FSC.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "YT",
+   "name": "Mayotte",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MX",
+   "name": "Mexico",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "FM",
+   "name": "Micronesia, Federated States of",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MD",
+   "name": "Moldova",
+   "languages": [
+    "ro"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MC",
+   "name": "Monaco",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MN",
+   "name": "Mongolia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ME",
+   "name": "Montenegro",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MS",
+   "name": "Montserrat",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MA",
+   "name": "Morocco",
+   "languages": [
+    "ar",
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MZ",
+   "name": "Mozambique",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MM",
+   "name": "Myanmar",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NA",
+   "name": "Namibia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NR",
+   "name": "Nauru",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NP",
+   "name": "Nepal",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "languages": [
+    "nl"
+   ],
+   "eu_eea": true,
+   "registry_name": "Handelsregister — Netherlands Chamber of Commerce (KVK)",
+   "official_url": "https://www.kvk.nl/english/ordering-products-from-the-commercial-register/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Extracts are paid.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NC",
+   "name": "New Caledonia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NZ",
+   "name": "New Zealand",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NI",
+   "name": "Nicaragua",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NE",
+   "name": "Niger",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NG",
+   "name": "Nigeria",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NU",
+   "name": "Niue",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NF",
+   "name": "Norfolk Island",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KP",
+   "name": "North Korea",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MK",
+   "name": "North Macedonia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MP",
+   "name": "Northern Mariana Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "NO",
+   "name": "Norway",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Register of Business Enterprises — Brønnøysund Register Centre",
+   "official_url": "https://www.brreg.no",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Free search.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "OM",
+   "name": "Oman",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PK",
+   "name": "Pakistan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PW",
+   "name": "Palau",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PS",
+   "name": "Palestine, State of",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PA",
+   "name": "Panama",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": "Registro Público de Panamá",
+   "official_url": "https://www.rp.gob.pa/",
+   "search_url_pattern": null,
+   "status": "to_verify",
+   "source": "Third-party registry guides (2026)",
+   "notes": "Spanish only; an account may be needed for searches.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PG",
+   "name": "Papua New Guinea",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PY",
+   "name": "Paraguay",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PE",
+   "name": "Peru",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PH",
+   "name": "Philippines",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PN",
+   "name": "Pitcairn",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "languages": [
+    "pl"
+   ],
+   "eu_eea": true,
+   "registry_name": "National Court Register (KRS)",
+   "official_url": "https://ekrs.ms.gov.pl/web/wyszukiwarka-krs/strona-glowna/index.html",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Free search.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": true,
+   "registry_name": "Registo Comercial (Commercial Register)",
+   "official_url": "https://irn.justica.gov.pt/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PR",
+   "name": "Puerto Rico",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "QA",
+   "name": "Qatar",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "languages": [
+    "ro"
+   ],
+   "eu_eea": true,
+   "registry_name": "National Trade Register Office (ONRC)",
+   "official_url": "https://www.onrc.ro/index.php/en",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "RU",
+   "name": "Russian Federation",
+   "languages": [
+    "ru"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "RW",
+   "name": "Rwanda",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "RE",
+   "name": "Réunion",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "BL",
+   "name": "Saint Barthélemy",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SH",
+   "name": "Saint Helena, Ascension and Tristan da Cunha",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KN",
+   "name": "Saint Kitts and Nevis",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LC",
+   "name": "Saint Lucia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "MF",
+   "name": "Saint Martin (French part)",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "PM",
+   "name": "Saint Pierre and Miquelon",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "VC",
+   "name": "Saint Vincent and the Grenadines",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "WS",
+   "name": "Samoa",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SM",
+   "name": "San Marino",
+   "languages": [
+    "it"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ST",
+   "name": "Sao Tome and Principe",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SA",
+   "name": "Saudi Arabia",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SN",
+   "name": "Senegal",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "RS",
+   "name": "Serbia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SC",
+   "name": "Seychelles",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Seychelles Registration Division — public business search",
+   "official_url": "https://www.registry.gov.sc/BizRegistration/WebSearchBusiness.aspx",
+   "search_url_pattern": null,
+   "status": "to_verify",
+   "source": "Third-party registry guides (2026)",
+   "notes": "International Business Companies are registered with the Financial Services Authority; director registers are not public.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SL",
+   "name": "Sierra Leone",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SX",
+   "name": "Sint Maarten (Dutch part)",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Obchodný register (Business Register)",
+   "official_url": "http://www.orsr.sk/Default.asp?lan=en",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Address listed by e-Justice uses http.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Slovenian Business Register (AJPES ePRS)",
+   "official_url": "https://www.ajpes.si/prs/Default.asp?language=english",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SB",
+   "name": "Solomon Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SO",
+   "name": "Somalia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ZA",
+   "name": "South Africa",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Companies and Intellectual Property Commission — BizPortal",
+   "official_url": "https://www.bizportal.gov.za/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "bizportal.gov.za (official, CIPC)",
+   "notes": "Company search (BizProfile) requires a CIPC login.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GS",
+   "name": "South Georgia and the South Sandwich Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SS",
+   "name": "South Sudan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": true,
+   "registry_name": "Colegio de Registradores (Central Mercantile Registry)",
+   "official_url": "https://www.registradores.org",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Searches are paid.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "LK",
+   "name": "Sri Lanka",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SD",
+   "name": "Sudan",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SR",
+   "name": "Suriname",
+   "languages": [
+    "nl"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SJ",
+   "name": "Svalbard and Jan Mayen",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": true,
+   "registry_name": "Bolagsverket (Swedish Companies Registration Office)",
+   "official_url": "http://www.bolagsverket.se/en",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "EU e-Justice portal — “Links to webpages of national registries” (official)",
+   "notes": "Address listed by e-Justice uses http.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "languages": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "SY",
+   "name": "Syria",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
+   "languages": [
+    "zh"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TJ",
+   "name": "Tajikistan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TZ",
+   "name": "Tanzania",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TH",
+   "name": "Thailand",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TL",
+   "name": "Timor-Leste",
+   "languages": [
+    "pt"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TG",
+   "name": "Togo",
+   "languages": [
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TK",
+   "name": "Tokelau",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TO",
+   "name": "Tonga",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TT",
+   "name": "Trinidad and Tobago",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TN",
+   "name": "Tunisia",
+   "languages": [
+    "ar",
+    "fr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TM",
+   "name": "Turkmenistan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TC",
+   "name": "Turks and Caicos Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TV",
+   "name": "Tuvalu",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "TR",
+   "name": "Türkiye",
+   "languages": [
+    "tr"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "UG",
+   "name": "Uganda",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "UA",
+   "name": "Ukraine",
+   "languages": [
+    "uk"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Companies House — Find and update company information",
+   "official_url": "https://find-and-update.company-information.service.gov.uk/",
+   "search_url_pattern": "https://find-and-update.company-information.service.gov.uk/search?q={q}",
+   "status": "verified",
+   "source": "GOV.UK service (official)",
+   "notes": "Free; officers and persons with significant control are public.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "UM",
+   "name": "United States Minor Outlying Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "US-DE",
+   "name": "United States — Delaware",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Delaware Division of Corporations — entity search",
+   "official_url": "https://icis.corp.delaware.gov/Ecorp/EntitySearch/NameSearch.aspx",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "icis.corp.delaware.gov (official)",
+   "notes": "Free name / file-number search; status costs extra. Automated data mining is prohibited.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "US-NV",
+   "name": "United States — Nevada",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Nevada Secretary of State",
+   "official_url": "https://www.nvsos.gov/",
+   "search_url_pattern": null,
+   "status": "to_verify",
+   "source": "nvsos.gov (official); business search reported moved from SilverFlume to ORION in September 2026",
+   "notes": "Open the business entity search from the Secretary of State site.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "US-WY",
+   "name": "United States — Wyoming",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Wyoming Secretary of State — WyoBiz filing search",
+   "official_url": "https://wyobiz.wyo.gov/Business/FilingSearch.aspx",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "wyobiz.wyo.gov (official)",
+   "notes": "Free; PDFs of many filings.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "UY",
+   "name": "Uruguay",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "UZ",
+   "name": "Uzbekistan",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "VU",
+   "name": "Vanuatu",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "VE",
+   "name": "Venezuela",
+   "languages": [
+    "es"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "VG",
+   "name": "Virgin Islands, British",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": "Registry of Corporate Affairs — BVI Financial Services Commission",
+   "official_url": "https://www.bvifsc.vg/",
+   "search_url_pattern": null,
+   "status": "verified",
+   "source": "bvifsc.vg (official)",
+   "notes": "Public name/number search introduced in December 2025 (company names, numbers and former names only); search reports are paid. Open the company search from the FSC home page.",
+   "last_verified": "2026-12-13",
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "VI",
+   "name": "Virgin Islands, U.S.",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "WF",
+   "name": "Wallis and Futuna",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "EH",
+   "name": "Western Sahara",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "YE",
+   "name": "Yemen",
+   "languages": [
+    "ar"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ZM",
+   "name": "Zambia",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "ZW",
+   "name": "Zimbabwe",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  },
+  {
+   "code": "AX",
+   "name": "Åland Islands",
+   "languages": [
+    "en"
+   ],
+   "eu_eea": false,
+   "registry_name": null,
+   "official_url": null,
+   "search_url_pattern": null,
+   "status": "not_verified",
+   "source": null,
+   "notes": null,
+   "last_verified": null,
+   "api": "to verify",
+   "free_or_paid": "to verify",
+   "ubo_register": "to verify"
+  }
+ ]
+}

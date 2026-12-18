@@ -1,0 +1,15 @@
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+frontend/node_modules
+frontend/tsconfig.tsbuildinfo
+backend/aml_intel/web
+build
+dist
+diagnostics
+secrets
+.env
+*.sqlite3
+keystore.json
+tests

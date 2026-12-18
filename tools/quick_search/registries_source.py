@@ -1,0 +1,177 @@
+"""Company-registry directory — the checked source data (13 December 2026).
+
+Status values:  verified   = address confirmed on the official site (or an official list such as the EU e-Justice portal)
+                to_verify  = address found only in third-party guides, or the service moved recently — check before relying on it
+Never add an address that was not found in a source; leave the jurisdiction out instead (the tool then offers a search link).
+"""
+CHECKED = '2026-12-13'
+EJUSTICE = 'EU e-Justice portal — “Links to webpages of national registries” (official)'
+
+# code: (registry name, URL, status, source, notes, search URL with {q} or None)
+REGISTRIES = {
+    # ---- EU / EEA (EU e-Justice portal list)
+    'AT': ('Österreichisches Firmenbuch (Official Business Register)', 'https://www.justiz.gv.at/service/datenbanken/firmenbuch/firmenbuchabfrage.2c9484852308c2a601240b693e1c0860.de.html', 'verified', EJUSTICE, 'Searches through the Firmenbuch are paid.', None),
+    'BE': ('Crossroads Bank for Enterprises (KBO / BCE) — public search', 'https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=en', 'verified', EJUSTICE, 'Free public search.', None),
+    'BG': ('Commercial Register (Registry Agency)', 'https://portal.registryagency.bg', 'verified', EJUSTICE, 'Bulgarian interface.', None),
+    'HR': ('Sudski registar (Court Register)', 'https://sudreg.pravosudje.hr/', 'verified', EJUSTICE, '', None),
+    'CZ': ('Public Register (Commercial Register)', 'https://or.justice.cz/ias/ui/rejstrik', 'verified', EJUSTICE, 'Free search, Czech interface.', None),
+    'CY': ('Department of Registrar of Companies and Intellectual Property', 'https://www.companies.gov.cy/en/', 'verified', 'Official department website (companies.gov.cy); the e-Justice list still shows the older mcit.gov.cy address', 'Company search and certificates (partly paid).', None),
+    'DK': ('Central Business Register (CVR) — Danish Business Authority', 'https://datacvr.virk.dk/', 'verified', EJUSTICE, 'Free search.', None),
+    'EE': ('Äriregister (Commercial Register)', 'https://ariregister.rik.ee/eng', 'verified', EJUSTICE, 'Free basic search in English.', None),
+    'FI': ('Finnish Patent and Registration Office (Trade Register)', 'https://www.prh.fi/en/index.html', 'verified', EJUSTICE, '', None),
+    'FR': ('Registre du Commerce et des Sociétés (Infogreffe)', 'https://www.infogreffe.com/', 'verified', EJUSTICE, 'Extracts are paid.', None),
+    'DE': ('Handelsregister (Business Register)', 'https://www.handelsregister.de/rp_web/welcome.do?language=en', 'verified', EJUSTICE, 'Also: Unternehmensregister https://www.unternehmensregister.de/ureg/', None),
+    'GR': ('General Commercial Registry (G.E.MI.)', 'http://www.businessportal.gr/home/index_en', 'verified', EJUSTICE, 'Address listed by e-Justice uses http.', None),
+    'HU': ('Company information system (e-cegjegyzek)', 'https://occsz.e-cegjegyzek.hu/info/page/ceginfo', 'verified', EJUSTICE, '', None),
+    'IS': ('Register of Enterprises (RSK)', 'https://www.rsk.is/english/individuals/', 'verified', EJUSTICE, '', None),
+    'IE': ('Companies Registration Office (CRO)', 'https://www.cro.ie/', 'verified', EJUSTICE, '', None),
+    'IT': ('Registro delle imprese (Business Register)', 'https://italianbusinessregister.it', 'verified', EJUSTICE, 'Documents are paid.', None),
+    'LV': ('Register of Enterprises of the Republic of Latvia', 'https://www.ur.gov.lv/en/', 'verified', EJUSTICE, '', None),
+    'LI': ('Handelsregister (Commercial Register) — Office of Justice', 'https://handelsregister.li/cr-portal/suche/suche.xhtml', 'verified', EJUSTICE, '', None),
+    'LT': ('Register of Legal Entities (Registrų centras)', 'https://www.registrucentras.lt', 'verified', EJUSTICE, '', None),
+    'LU': ('Luxembourg Business Registers (RCS)', 'https://www.lbr.lu', 'verified', EJUSTICE, '', None),
+    'MT': ('Malta Business Registry', 'https://mbr.mt/', 'verified', EJUSTICE, '', None),
+    'NL': ('Handelsregister — Netherlands Chamber of Commerce (KVK)', 'https://www.kvk.nl/english/ordering-products-from-the-commercial-register/', 'verified', EJUSTICE, 'Extracts are paid.', None),
+    'NO': ('Register of Business Enterprises — Brønnøysund Register Centre', 'https://www.brreg.no', 'verified', EJUSTICE, 'Free search.', None),
+    'PL': ('National Court Register (KRS)', 'https://ekrs.ms.gov.pl/web/wyszukiwarka-krs/strona-glowna/index.html', 'verified', EJUSTICE, 'Free search.', None),
+    'PT': ('Registo Comercial (Commercial Register)', 'https://irn.justica.gov.pt/', 'verified', EJUSTICE, '', None),
+    'RO': ('National Trade Register Office (ONRC)', 'https://www.onrc.ro/index.php/en', 'verified', EJUSTICE, '', None),
+    'SK': ('Obchodný register (Business Register)', 'http://www.orsr.sk/Default.asp?lan=en', 'verified', EJUSTICE, 'Address listed by e-Justice uses http.', None),
+    'SI': ('Slovenian Business Register (AJPES ePRS)', 'https://www.ajpes.si/prs/Default.asp?language=english', 'verified', EJUSTICE, '', None),
+    'ES': ('Colegio de Registradores (Central Mercantile Registry)', 'https://www.registradores.org', 'verified', EJUSTICE, 'Searches are paid.', None),
+    'SE': ('Bolagsverket (Swedish Companies Registration Office)', 'http://www.bolagsverket.se/en', 'verified', EJUSTICE, 'Address listed by e-Justice uses http.', None),
+    # ---- United Kingdom and Crown Dependencies
+    'GB': ('Companies House — Find and update company information', 'https://find-and-update.company-information.service.gov.uk/', 'verified', 'GOV.UK service (official)', 'Free; officers and persons with significant control are public.',
+           'https://find-and-update.company-information.service.gov.uk/search?q={q}'),
+    'JE': ('Jersey Registry — Jersey Financial Services Commission', 'https://www.jerseyfsc.org/registry/search', 'verified', 'jerseyfsc.org (official)', 'Free entity search; documents are paid.', None),
+    'GG': ('Guernsey Registry — company searches', 'https://guernseyregistry.com/article/155035/Company-Searches', 'verified', 'guernseyregistry.com (official)', 'Search on the Online Services Portal without logging in; shareholder information is not kept by the Registry.', None),
+    'IM': ('Isle of Man Companies Registry — company search', 'https://services.gov.im/ded/services/companiesregistry/companysearch.iom', 'verified', 'Isle of Man Government document (gov.im) giving this address', 'If the address has moved, start from gov.im → Companies Registry.', None),
+    # ---- offshore centres
+    'VG': ('Registry of Corporate Affairs — BVI Financial Services Commission', 'https://www.bvifsc.vg/', 'verified', 'bvifsc.vg (official)', 'Public name/number search introduced in December 2025 (company names, numbers and former names only); search reports are paid. Open the company search from the FSC home page.', None),
+    'KY': ('Cayman Islands General Registry — online registry', 'https://www.registry.gov.ky/bicwfs/webui', 'verified', 'registry.gov.ky (official)', 'Account required (Cayman eGov registration); search reports are paid. Beneficial ownership is not public.', None),
+    'MH': ('Registrar of Corporations — International Registries, Inc. (IRI)', 'https://www.register-iri.com/', 'verified', 'register-iri.com (registrar’s own site)', 'Non-resident entities are administered through IRI / The Trust Company of the Marshall Islands.', None),
+    'PA': ('Registro Público de Panamá', 'https://www.rp.gob.pa/', 'to_verify', 'Third-party registry guides (2026)', 'Spanish only; an account may be needed for searches.', None),
+    'SC': ('Seychelles Registration Division — public business search', 'https://www.registry.gov.sc/BizRegistration/WebSearchBusiness.aspx', 'to_verify', 'Third-party registry guides (2026)', 'International Business Companies are registered with the Financial Services Authority; director registers are not public.', None),
+    'MU': ('Corporate and Business Registration Department (CBRD) — online search', 'https://onlinesearch.mns.mu', 'to_verify', 'org-id.guide and registry guides (2026)', 'Directors and shareholders are not released without authorisation; Global Business Companies are licensed by the FSC.', None),
+    'BZ': ('Belize Companies and Corporate Affairs Registry (BCCAR)', 'https://bccar.bz/', 'verified', 'BCCAR site as listed by the ITU WSIS project page; BCCAR sits under the Belize FSC', 'Public entity search in the Online Business Registry System (OBRS).', None),
+    # ---- Africa
+    'KE': ('Business Registration Service (BRS)', 'https://brs.go.ke/', 'verified', 'brs.go.ke (official)', 'Official searches are made through eCitizen (account and fee).', None),
+    'ZA': ('Companies and Intellectual Property Commission — BizPortal', 'https://www.bizportal.gov.za/', 'verified', 'bizportal.gov.za (official, CIPC)', 'Company search (BizProfile) requires a CIPC login.', None),
+}
+
+# United States: registration is by state; three states checked so far.
+US_STATES = {
+    'US-DE': ('Delaware', 'Delaware Division of Corporations — entity search', 'https://icis.corp.delaware.gov/Ecorp/EntitySearch/NameSearch.aspx', 'verified', 'icis.corp.delaware.gov (official)', 'Free name / file-number search; status costs extra. Automated data mining is prohibited.'),
+    'US-WY': ('Wyoming', 'Wyoming Secretary of State — WyoBiz filing search', 'https://wyobiz.wyo.gov/Business/FilingSearch.aspx', 'verified', 'wyobiz.wyo.gov (official)', 'Free; PDFs of many filings.'),
+    'US-NV': ('Nevada', 'Nevada Secretary of State', 'https://www.nvsos.gov/', 'to_verify', 'nvsos.gov (official); business search reported moved from SilverFlume to ORION in September 2026', 'Open the business entity search from the Secretary of State site.'),
+}
+
+# Languages for search keywords. Translations prepared for this tool — have a native speaker review them before relying on them.
+LANG_OF = {
+    'GR': ['el'], 'CY': ['el', 'tr'], 'RU': ['ru'], 'BY': ['ru'], 'KZ': ['ru'], 'KG': ['ru'], 'UA': ['uk'],
+    'FR': ['fr'], 'BE': ['fr', 'nl'], 'LU': ['fr', 'de'], 'MC': ['fr'], 'SN': ['fr'], 'CI': ['fr'], 'CM': ['fr'], 'HT': ['fr'], 'CD': ['fr'], 'ML': ['fr'],
+    'BF': ['fr'], 'NE': ['fr'], 'TG': ['fr'], 'BJ': ['fr'], 'GA': ['fr'], 'CG': ['fr'], 'MG': ['fr'], 'GN': ['fr'], 'CA': ['fr'],
+    'DE': ['de'], 'AT': ['de'], 'CH': ['de', 'fr', 'it'], 'LI': ['de'],
+    'ES': ['es'], 'MX': ['es'], 'AR': ['es'], 'CO': ['es'], 'CL': ['es'], 'PE': ['es'], 'VE': ['es'], 'EC': ['es'], 'GT': ['es'], 'CU': ['es'], 'BO': ['es'],
+    'DO': ['es'], 'HN': ['es'], 'PY': ['es'], 'SV': ['es'], 'NI': ['es'], 'CR': ['es'], 'PA': ['es'], 'UY': ['es'], 'PR': ['es'], 'GQ': ['es'],
+    'PT': ['pt'], 'BR': ['pt'], 'AO': ['pt'], 'MZ': ['pt'], 'CV': ['pt'], 'GW': ['pt'], 'ST': ['pt'], 'TL': ['pt'],
+    'IT': ['it'], 'SM': ['it'], 'VA': ['it'], 'NL': ['nl'], 'SR': ['nl'], 'RO': ['ro'], 'MD': ['ro'], 'PL': ['pl'], 'BG': ['bg'], 'TR': ['tr'],
+    'SA': ['ar'], 'AE': ['ar'], 'EG': ['ar'], 'IQ': ['ar'], 'JO': ['ar'], 'KW': ['ar'], 'LB': ['ar'], 'LY': ['ar'], 'MA': ['ar', 'fr'], 'OM': ['ar'],
+    'QA': ['ar'], 'SY': ['ar'], 'TN': ['ar', 'fr'], 'YE': ['ar'], 'BH': ['ar'], 'DZ': ['ar', 'fr'], 'SD': ['ar'], 'PS': ['ar'], 'MR': ['ar'],
+    'CN': ['zh'], 'TW': ['zh'], 'HK': ['zh'], 'MO': ['zh'],
+}
+LANG_NAMES = {'en': 'English', 'el': 'Greek', 'ru': 'Russian', 'uk': 'Ukrainian', 'fr': 'French', 'de': 'German', 'es': 'Spanish', 'pt': 'Portuguese',
+              'it': 'Italian', 'nl': 'Dutch', 'ro': 'Romanian', 'pl': 'Polish', 'bg': 'Bulgarian', 'tr': 'Turkish', 'ar': 'Arabic', 'zh': 'Chinese'}
+# topic → language → keywords (each keyword is one search term; phrases are quoted automatically)
+KEYWORDS = {
+    'crime': {  # financial crime
+        'en': ['fraud', 'money laundering', 'bribery', 'corruption', 'tax evasion', 'scam', 'Ponzi'],
+        'el': ['απάτη', 'ξέπλυμα χρήματος', 'δωροδοκία', 'διαφθορά', 'φοροδιαφυγή'],
+        'ru': ['мошенничество', 'отмывание денег', 'взятка', 'коррупция', 'уклонение от налогов'],
+        'uk': ['шахрайство', 'відмивання грошей', 'хабар', 'корупція', 'ухилення від сплати податків'],
+        'fr': ['fraude', "blanchiment d'argent", 'pot-de-vin', 'corruption', 'évasion fiscale', 'escroquerie'],
+        'de': ['Betrug', 'Geldwäsche', 'Bestechung', 'Korruption', 'Steuerhinterziehung'],
+        'es': ['fraude', 'lavado de dinero', 'blanqueo', 'soborno', 'corrupción', 'evasión fiscal', 'estafa'],
+        'pt': ['fraude', 'lavagem de dinheiro', 'branqueamento', 'suborno', 'corrupção', 'evasão fiscal'],
+        'it': ['frode', 'riciclaggio', 'tangenti', 'corruzione', 'evasione fiscale', 'truffa'],
+        'nl': ['fraude', 'witwassen', 'omkoping', 'corruptie', 'belastingontduiking', 'oplichting'],
+        'ro': ['fraudă', 'spălare de bani', 'mită', 'corupție', 'evaziune fiscală', 'înșelătorie'],
+        'pl': ['oszustwo', 'pranie pieniędzy', 'łapówka', 'korupcja', 'uchylanie się od podatków'],
+        'bg': ['измама', 'пране на пари', 'подкуп', 'корупция', 'укриване на данъци'],
+        'tr': ['dolandırıcılık', 'kara para aklama', 'rüşvet', 'yolsuzluk', 'vergi kaçakçılığı'],
+        'ar': ['احتيال', 'غسل الأموال', 'رشوة', 'فساد', 'تهرب ضريبي'],
+        'zh': ['诈骗', '洗钱', '贿赂', '腐败', '逃税'],
+    },
+    'legal': {  # arrests, charges, convictions, fines, sanctions, terrorism
+        'en': ['arrested', 'charged', 'convicted', 'regulator fine', 'sanctions', 'terrorism'],
+        'el': ['σύλληψη', 'κατηγορούμενος', 'καταδίκη', 'πρόστιμο', 'κυρώσεις', 'τρομοκρατία'],
+        'ru': ['арест', 'обвинение', 'осужден', 'штраф', 'санкции', 'терроризм'],
+        'uk': ['арешт', 'обвинувачення', 'засуджений', 'штраф', 'санкції', 'тероризм'],
+        'fr': ['arrêté', 'inculpé', 'condamné', 'amende', 'sanctions', 'terrorisme'],
+        'de': ['festgenommen', 'angeklagt', 'verurteilt', 'Bußgeld', 'Sanktionen', 'Terrorismus'],
+        'es': ['detenido', 'acusado', 'condenado', 'multa', 'sanciones', 'terrorismo'],
+        'pt': ['preso', 'acusado', 'condenado', 'multa', 'sanções', 'terrorismo'],
+        'it': ['arrestato', 'accusato', 'condannato', 'multa', 'sanzioni', 'terrorismo'],
+        'nl': ['gearresteerd', 'aangeklaagd', 'veroordeeld', 'boete', 'sancties', 'terrorisme'],
+        'ro': ['arestat', 'inculpat', 'condamnat', 'amendă', 'sancțiuni', 'terorism'],
+        'pl': ['zatrzymany', 'oskarżony', 'skazany', 'grzywna', 'sankcje', 'terroryzm'],
+        'bg': ['арестуван', 'обвинен', 'осъден', 'глоба', 'санкции', 'тероризъм'],
+        'tr': ['tutuklandı', 'suçlandı', 'mahkum', 'para cezası', 'yaptırımlar', 'terör'],
+        'ar': ['اعتقال', 'متهم', 'إدانة', 'غرامة', 'عقوبات', 'إرهاب'],
+        'zh': ['被捕', '起诉', '定罪', '罚款', '制裁', '恐怖主义'],
+    },
+    'pep': {
+        'en': ['minister', 'politician', 'member of parliament', 'public official', 'ambassador', 'governor'],
+        'el': ['υπουργός', 'βουλευτής', 'πολιτικός', 'δήμαρχος'],
+        'ru': ['министр', 'депутат', 'политик', 'чиновник'],
+        'uk': ['міністр', 'депутат', 'політик', 'посадовець'],
+        'fr': ['ministre', 'député', 'homme politique', 'maire'],
+        'de': ['Minister', 'Abgeordneter', 'Politiker', 'Bürgermeister'],
+        'es': ['ministro', 'diputado', 'político', 'alcalde'],
+        'pt': ['ministro', 'deputado', 'político', 'prefeito'],
+        'it': ['ministro', 'deputato', 'politico', 'sindaco'],
+        'nl': ['minister', 'parlementslid', 'politicus', 'burgemeester'],
+        'ro': ['ministru', 'deputat', 'politician', 'primar'],
+        'pl': ['minister', 'poseł', 'polityk', 'burmistrz'],
+        'bg': ['министър', 'депутат', 'политик', 'кмет'],
+        'tr': ['bakan', 'milletvekili', 'siyasetçi', 'belediye başkanı'],
+        'ar': ['وزير', 'نائب', 'سياسي', 'مسؤول حكومي'],
+        'zh': ['部长', '官员', '政治人物', '议员'],
+    },
+    'ownership': {
+        'en': ['beneficial owner', 'shareholder', 'director', 'parent company', 'subsidiary'],
+        'el': ['πραγματικός δικαιούχος', 'μέτοχος', 'διευθυντής', 'θυγατρική'],
+        'ru': ['бенефициар', 'акционер', 'директор', 'дочерняя компания'],
+        'uk': ['бенефіціар', 'акціонер', 'директор', 'дочірня компанія'],
+        'fr': ['bénéficiaire effectif', 'actionnaire', 'dirigeant', 'filiale'],
+        'de': ['wirtschaftlich Berechtigter', 'Gesellschafter', 'Geschäftsführer', 'Tochtergesellschaft'],
+        'es': ['beneficiario final', 'accionista', 'administrador', 'filial'],
+        'pt': ['beneficiário efetivo', 'acionista', 'administrador', 'subsidiária'],
+        'it': ['titolare effettivo', 'azionista', 'amministratore', 'controllata'],
+        'nl': ['uiteindelijk belanghebbende', 'aandeelhouder', 'bestuurder', 'dochteronderneming'],
+        'ro': ['beneficiar real', 'acționar', 'administrator', 'filială'],
+        'pl': ['beneficjent rzeczywisty', 'udziałowiec', 'prezes zarządu', 'spółka zależna'],
+        'bg': ['действителен собственик', 'акционер', 'управител', 'дъщерно дружество'],
+        'tr': ['gerçek faydalanıcı', 'hissedar', 'yönetici', 'bağlı ortaklık'],
+        'ar': ['المستفيد الحقيقي', 'مساهم', 'مدير', 'شركة تابعة'],
+        'zh': ['受益所有人', '股东', '董事', '子公司'],
+    },
+}
+KEYWORDS['sanctions'] = {
+    'en': ['sanctions', 'asset freeze', 'sanctions list', 'OFAC', 'embargo'],
+    'el': ['κυρώσεις', 'δέσμευση περιουσιακών στοιχείων', 'εμπάργκο'],
+    'ru': ['санкции', 'заморозка активов', 'санкционный список'],
+    'uk': ['санкції', 'заморожування активів', 'санкційний список'],
+    'fr': ['sanctions', 'gel des avoirs', 'embargo'],
+    'de': ['Sanktionen', 'Vermögenssperre', 'Sanktionsliste', 'Embargo'],
+    'es': ['sanciones', 'congelación de activos', 'lista de sanciones', 'embargo'],
+    'pt': ['sanções', 'congelamento de bens', 'lista de sanções', 'embargo'],
+    'it': ['sanzioni', 'congelamento dei beni', 'embargo'],
+    'nl': ['sancties', 'bevriezing van tegoeden', 'sanctielijst'],
+    'ro': ['sancțiuni', 'înghețarea activelor', 'embargo'],
+    'pl': ['sankcje', 'zamrożenie aktywów', 'lista sankcyjna'],
+    'bg': ['санкции', 'замразяване на активи', 'ембарго'],
+    'tr': ['yaptırımlar', 'varlık dondurma', 'ambargo'],
+    'ar': ['عقوبات', 'تجميد الأصول', 'حظر'],
+    'zh': ['制裁', '资产冻结', '禁运'],
+}

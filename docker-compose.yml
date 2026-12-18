@@ -1,0 +1,61 @@
+# AML Intelligence — web version.
+#   Laptop / localhost:   docker compose up -d                       → http://localhost:8080
+#   Server with HTTPS:    docker compose --profile https up -d       → https://$AML_DOMAIN (certificate from Let's Encrypt)
+# Before the first start: copy .env.example to .env and create the data key (docs/DEPLOYMENT.md, step "Secrets").
+services:
+  app:
+    build: .
+    image: aml-intelligence:1.7.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      AML_MODE: web
+      AML_HOST: 0.0.0.0
+      AML_PORT: "8080"
+      AML_DATA_DIR: /data
+      AML_DATA_KEY_FILE: /run/secrets/aml_data_key
+      AML_TRUSTED_PROXIES: 172.30.0.10           # the Caddy container below (fixed address)
+    secrets: [aml_data_key]
+    volumes:
+      - aml-data:/data
+    ports:
+      - "127.0.0.1:8080:8080"                    # this computer only; the public door is Caddy (HTTPS)
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks:
+      aml: { ipv4_address: 172.30.0.20 }
+
+  caddy:
+    image: caddy:2
+    profiles: [https]
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      AML_DOMAIN: ${AML_DOMAIN:-}            # required for the https profile (Caddy refuses to start without it)
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      aml: { ipv4_address: 172.30.0.10 }
+
+secrets:
+  aml_data_key:
+    file: ./secrets/aml_data_key
+
+volumes:
+  aml-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  aml:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
