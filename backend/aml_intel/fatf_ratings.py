@@ -219,8 +219,9 @@ def compare(prev, cur, labels=None):
 
 
 class Ratings:
-    def __init__(self, db, on_change=None):
+    def __init__(self, db, on_change=None, *, timestamp=now):
         self.db = db
+        self._timestamp = timestamp
         self.on_change = on_change          # e.g. FatfMonitor.recompute
 
     def latest(self, offset=0):
@@ -253,7 +254,7 @@ class Ratings:
             pass                                     # same FATF version saved again (different bytes): recorded, no changes
         with self.db.tx() as c:
             vid = c.execute('INSERT INTO fatf_ratings_versions(imported_at,sha256,fatf_updated,filename,via,data,notices) VALUES(?,?,?,?,?,?,?)',
-                            (now(), sha, parsed['updated'], filename, via, json.dumps(parsed), json.dumps(notices))).lastrowid
+                            (self._timestamp(), sha, parsed['updated'], filename, via, json.dumps(parsed), json.dumps(notices))).lastrowid
             self.db.audit('fatf.ratings_import', None, dict(version=vid, fatf_updated=parsed['updated'], jurisdictions=len(parsed['jurisdictions']),
                                                             notices=len(notices), high=sum(1 for n in notices if n['importance'] == 'high'), via=via),
                           actor=actor, conn=c)

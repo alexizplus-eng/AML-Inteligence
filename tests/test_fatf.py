@@ -116,8 +116,7 @@ def test_next_plenary_additions_removals_and_score_impact(mon):
     grey = [c for c in GREY_OCT if c not in ('Kenya', 'Angola')] + ['Namibia']
     mon.web.set('february-2027', '13 February 2027', grey, ['Kenya', 'Angola'],
                 black=black_html('13 February 2027', cm=('Iran',), edd=('Myanmar', "Democratic People's Republic of Korea (DPRK)")))
-    with mon.db.tx() as c:       # yesterday's check: allow today's
-        c.execute("UPDATE fatf_checks SET started_at='2026-12-13T07:40:00+00:00'")
+    mon.day['d'] = date(2027, 2, 14)
     r = mon.check()
     assert r['status'] == 'ok' and not r['baseline']
     ch = {c['code']: c for c in mon.changes() if c['published'] == '2027-02-13'}
@@ -129,16 +128,18 @@ def test_next_plenary_additions_removals_and_score_impact(mon):
     assert ke['history'][0]['previous'] == 50
     s = mon.summary()
     assert s['state'] == 'updates' and len(s['listing_changes']) >= 4 and s['score_changes']
+    assert s['day'] == '2027-02-14' and len(s['checks']) == 1
+    assert all(c['checked_at'].startswith(s['day']) for c in s['listing_changes'])
+    assert all(c['changed_at'].startswith(s['day']) for c in s['score_changes'])
+    assert len(mon.summary('2026-12-14')['checks']) == 1
     text = mon.summary_text()
     assert 'FATF published 2027-02-13' in text and 'not FATF' in text
 
 
 def test_no_updates_message_and_failed_check_is_unknown(mon):
     mon.check()
-    with mon.db.tx() as c:   # move the baseline to yesterday
-        c.execute("UPDATE fatf_checks SET started_at='2026-12-13T07:40:00+00:00'")
-        c.execute("UPDATE fatf_changes SET checked_at='2026-12-13T07:40:00+00:00'")
-        c.execute("UPDATE country_score_history SET changed_at='2026-12-13T07:40:00+00:00'")
+    mon.day['d'] = date(2026, 12, 15)
+    assert mon.summary()['state'] == 'unknown' and mon.due()
     mon.web.fail = True
     r = mon.check()
     assert r['status'] == 'failed'
@@ -237,8 +238,7 @@ def test_browser_check_everywhere_is_reported_plainly_and_retried_tomorrow(mon):
     assert r['status'] == 'failed' and r['blocked'] and 'not bypassed' in r['errors'][0] and 'FinCEN' in r['errors'][0]
     assert not mon.countries_view('grey')                                     # the starting point is not used when FinCEN cannot be read
     assert not mon.due()                                                       # no retry every 2 hours against a browser check
-    with mon.db.tx() as c:
-        c.execute("UPDATE fatf_checks SET started_at='2026-12-13T07:00:00+00:00'")
+    mon.day['d'] = date(2026, 12, 15)
     assert mon.due()
 
 
@@ -359,10 +359,9 @@ def test_parse_fincen_release():
         F.parse_fincen('<p>FATF Jurisdictions Under Increased Monitoring update</p>')
 
 
-def test_blocked_fatf_uses_fincen_automatically(tmp_path):
-    svc = Services(tmp_path)
+def test_blocked_fatf_uses_fincen_automatically(mon):
     web = BlockedFatf()
-    mon = F.FatfMonitor(svc.db, fetcher=web, today=lambda: date(2026, 12, 14))
+    mon.fetcher = web
     r = mon.check()
     assert r['status'] == 'ok' and r['method'] == 'fincen' and r['blocked'] and r['baseline']
     assert r['grey'] == 18 and r['black'] == 3
@@ -375,8 +374,7 @@ def test_blocked_fatf_uses_fincen_automatically(tmp_path):
     web.fincen[FINCEN] = web.fincen[FINCEN].replace('<main>', '<main><a href="/news/news-releases/financial-action-task-force-identifies-jurisdictions-anti-money-laundering-7">New</a>')
     web.fincen[url7] = fincen_release('February 12, 2027', added='Namibia', removed='Kenya',
                                       black="Iran, the Democratic People's Republic of Korea (DPRK), and Burma")
-    with svc.db.tx() as c:
-        c.execute("UPDATE fatf_checks SET started_at='2026-12-13T07:40:00+00:00'")
+    mon.day['d'] = date(2027, 2, 13)
     r = mon.check()
     assert r['status'] == 'ok' and r['changes'] == 2
     ch = {c['code']: c for c in mon.changes() if c['published'] == '2027-02-12'}
@@ -384,8 +382,7 @@ def test_blocked_fatf_uses_fincen_automatically(tmp_path):
     assert ch['KE']['change'] == 'removed_grey'
     assert 'reported by FinCEN' in mon.country('NA')['official']['verified_how']
     # A later run with no new FinCEN release confirms the lists without inventing changes.
-    with svc.db.tx() as c:
-        c.execute("UPDATE fatf_checks SET started_at='2026-12-13T07:40:00+00:00'")
+    mon.day['d'] = date(2027, 2, 14)
     r = mon.check()
     assert r['status'] == 'ok' and r['changes'] == 0
 

@@ -22,7 +22,6 @@ from urllib.parse import urljoin
 
 from .identity import countries
 from .news import fetch, manual
-from .storage.db import now
 
 HOSTS = ['www.fatf-gafi.org']
 TOPIC_URL = 'https://www.fatf-gafi.org/en/topics/high-risk-and-other-monitored-jurisdictions.html'
@@ -465,14 +464,25 @@ class FatfMonitor:
         self.db = db
         self.fetcher = fetcher or fetch.get
         self.news = news
-        self._today = today            # tests: a fixed date
+        self._today = today
         self._update_lock = threading.RLock()
         self._pending_change_ids = []
         from .fatf_ratings import Ratings
-        self.ratings = Ratings(db, on_change=lambda actor='analyst', reason_hint=None: self.recompute(actor=actor, reason_hint=reason_hint))
+        self.ratings = Ratings(db, timestamp=self._timestamp,
+                               on_change=lambda actor='analyst', reason_hint=None: self.recompute(actor=actor, reason_hint=reason_hint))
+
+    def _utcnow(self):
+        """Use one UTC clock for timestamps, daily summaries and retry intervals."""
+        if self._today is None:
+            return datetime.now(timezone.utc)
+        day = self._today() if callable(self._today) else self._today
+        return datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc)
+
+    def _timestamp(self):
+        return self._utcnow().isoformat(timespec='seconds')
 
     def today(self):
-        return self._today() if callable(self._today) else (self._today or datetime.now(timezone.utc).date())
+        return self._utcnow().date()
 
     # ---------------------------------------------------------- reading
     def last_check(self, ok_only=False):
@@ -487,7 +497,7 @@ class FatfMonitor:
     def due(self):
         last = self.last_check()
         ok = self.last_check(ok_only=True)
-        nowdt = datetime.now(timezone.utc)
+        nowdt = self._utcnow()
         if ok and nowdt - datetime.fromisoformat(ok['started_at']) < timedelta(hours=RECHECK_HOURS):
             return False
         if last and last['status'] != 'ok':
@@ -508,7 +518,7 @@ class FatfMonitor:
     # ---------------------------------------------------------- the daily check
     @_synchronised
     def check(self, actor='analyst'):
-        started = now()
+        started = self._timestamp()
         with self.db.tx() as c:
             cid = c.execute("INSERT INTO fatf_checks(started_at,status,detail) VALUES(?,?,?)", (started, 'running', '{}')).lastrowid
         detail = dict(pages=[], errors=[])
@@ -549,7 +559,7 @@ class FatfMonitor:
             except Exception as e:  # noqa: BLE001
                 detail['errors'].append(f'fatf-gafi.org: {detail.get("fatf_direct")}. FinCEN (second source): {str(e)[:300]}')
         with self.db.tx() as c:
-            c.execute('UPDATE fatf_checks SET finished_at=?, status=?, detail=? WHERE id=?', (now(), status, json.dumps(detail), cid))
+            c.execute('UPDATE fatf_checks SET finished_at=?, status=?, detail=? WHERE id=?', (self._timestamp(), status, json.dumps(detail), cid))
             self.db.audit('fatf.check', None, dict(status=status, changes=detail.get('changes', 0), baseline=detail.get('baseline', False),
                                                   grey=detail.get('grey'), black=detail.get('black')), actor=actor, conn=c)
         if status == 'ok':
@@ -768,7 +778,7 @@ class FatfMonitor:
             newest = self.db.one('SELECT MAX(published) m FROM fatf_status WHERE status=?', (kind,))['m']
             if newest and p['published'] and p['published'] < newest:
                 raise FatfError(f'“{link["filename"]}” is the statement of {p["published"]}, older than the one already recorded ({newest}).')
-        started = now()
+        started = self._timestamp()
         status = 'ok' if len(parsed) == 2 else 'partial'
         links = {k: dict(url=v[1]['url'], published=v[1]['published'], period=v[1]['published'] or '') for k, v in parsed.items()}
         how = f'Saved FATF page imported by {actor}'
@@ -782,7 +792,7 @@ class FatfMonitor:
             missing = 'black list (call for action)' if 'grey' in parsed else 'grey list (increased monitoring)'
             detail['notes'].append(f'Only one statement was imported — import the {missing} statement as well to complete today’s verification.')
         with self.db.tx() as c:
-            c.execute('UPDATE fatf_checks SET finished_at=?, status=?, detail=? WHERE id=?', (now(), status, json.dumps(detail), cid))
+            c.execute('UPDATE fatf_checks SET finished_at=?, status=?, detail=? WHERE id=?', (self._timestamp(), status, json.dumps(detail), cid))
             self.db.audit('fatf.import', None, dict(status=status, lists=sorted(parsed), changes=result['changes'], baseline=result['baseline']),
                           actor=actor, conn=c)
         self.recompute(actor=actor, reason_hint='saved FATF page imported')
@@ -798,7 +808,7 @@ class FatfMonitor:
         ratings = self.ratings.by_code()[0] if self.ratings else {}
         codes = set(countries.NAMES) | set(statuses)
         stored = {r['code']: dict(r) for r in self.db.query('SELECT * FROM country_scores')}
-        ts = now()
+        ts = self._timestamp()
         changed = 0
         pending = getattr(self, '_pending_change_ids', [])
         with self.db.tx() as c:
@@ -864,7 +874,7 @@ class FatfMonitor:
             c.execute('INSERT INTO country_factors(code,factor,value,source,as_of,reason,entered_by,entered_at) VALUES(?,?,?,?,?,?,?,?) '
                       'ON CONFLICT(code,factor) DO UPDATE SET value=excluded.value, source=excluded.source, as_of=excluded.as_of, '
                       'reason=excluded.reason, entered_by=excluded.entered_by, entered_at=excluded.entered_at',
-                      (code, factor, value, source[:500], as_of[:10], (reason or '').strip()[:1000], actor, now()))
+                      (code, factor, value, source[:500], as_of[:10], (reason or '').strip()[:1000], actor, self._timestamp()))
             self.db.audit('fatf.factor_set', None, dict(country=code, factor=factor, value=value), actor=actor, conn=c)
         self.recompute(actor=actor, reason_hint='team factor')
         return self.country(code)
@@ -938,7 +948,7 @@ class FatfMonitor:
         statuses = self._statuses()
         age = None
         if ok:
-            age = (datetime.now(timezone.utc) - datetime.fromisoformat(ok['started_at'])).days
+            age = (self._utcnow() - datetime.fromisoformat(ok['started_at'])).days
         latest = max([st['published'] or '' for st in statuses.values() if st['status'] in ('grey', 'black')] or ['']) or None
         missing_factors = self.db.one("SELECT COUNT(DISTINCT code) n FROM country_factors WHERE factor IN ('eu_high_risk','sanctions_programme')")['n']
         return dict(

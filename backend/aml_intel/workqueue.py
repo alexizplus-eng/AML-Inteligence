@@ -71,9 +71,15 @@ def build(svc, news=None, ubo=None, me=None, reviewer=False):
                     detail.append(f'{len(reusable)} cleared before, listed record unchanged')
                 if changed:
                     detail.append(f'{len(changed)} previous clearance(s) need individual review')
+                link = f"match/{c['id']}"
+                if len(pending) == 1:
+                    link += f"?c={pending[0]['id']}"
+                elif not leads:
+                    link += '?queue=followup'
                 items.append(dict(base, kind='hits', status='risk' if overdue else 'attention' if ks and len(pending) < len(ks) else 'not_started',
                                   title=f'{leads} shortlisted · {len(pending)-leads} other checks pending', detail=' · '.join(detail) or None,
-                                  action='Review shortlist', link=f"match/{c['id']}" , reusable=len(reusable), unassigned=not owner, sort=1 if mine else 3))
+                                  action='Review shortlist' if leads else 'Review other checks', link=link,
+                                  reusable=len(reusable), unassigned=not owner, sort=1 if mine else 3))
             elif not ks:
                 has_report = bool(svc.db.one('SELECT 1 FROM documents WHERE case_id=?', (c['id'],)))
                 items.append(dict(base, kind='empty', status='attention' if has_report else 'not_started',

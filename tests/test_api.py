@@ -39,6 +39,8 @@ def test_token_and_host_guard(client, tmp_path):
 
 
 def test_demo_workflow_end_to_end(client):
+    # Keep official lists unavailable deterministically, even on networked CI runners.
+    assert client.put('/api/settings', headers=H, json=dict(offline_mode=True)).status_code == 200
     cid = client.post('/api/demo/load', headers=H).json()['case_id']
     case = client.get(f'/api/cases/{cid}', headers=H).json()
     assert case['is_demo'] and len(case['candidates']) == 4

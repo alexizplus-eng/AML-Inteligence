@@ -26,22 +26,34 @@ def safe_term(value,profile):
     return term
 
 
+def _search_name(value, profile, individual):
+    """Handle 'Family, Given' without dropping any untrusted text from validation."""
+    name = str(value or '')
+    if individual and name.count(',') == 1:
+        family, given = (part.strip() for part in name.split(','))
+        if not family or not given or not safe_term(f'{family} {given}', profile):
+            return ''
+        name = f'{given} {family}'
+    return safe_term(name, profile)
+
+
 def candidate_terms(case,k):
     profile=case['profile']
-    name=safe_term(k['name'],profile)
+    individual = case['subject_type'] == 'individual'
+    name = _search_name(k['name'], profile, individual)
     if not name:
         raise Invalid('Review the listed name before searching. Remove document numbers and unrelated text.')
-    aliases=[safe_term(v.get('value'),profile) for v in k['attributes'].get('aliases',[])]
-    return [v for v in engine.query_names(name,[a for a in aliases if a],case['subject_type']=='individual')
+    aliases = [_search_name(v.get('value'), profile, individual) for v in k['attributes'].get('aliases', [])]
+    return [v for v in engine.query_names(name,[a for a in aliases if a],individual)
             if safe_term(v,profile)]
 
 
 def plan(profile,st):
-    root=safe_term(profile.get('full_name'),profile)
+    individual = profile.get('subject_type') == 'individual'
+    root = _search_name(profile.get('full_name'), profile, individual)
     if not root:
         return {}
-    individual=profile.get('subject_type')=='individual'
-    aliases=[safe_term(v,profile) for v in split_aliases(profile.get('aliases'))]
+    aliases = [_search_name(v, profile, individual) for v in split_aliases(profile.get('aliases'))]
     if individual:
         first,*rest=root.split()
         group=next((group for group in VARIANT_GROUPS if first.casefold() in group),set())
