@@ -14,6 +14,9 @@ dist_windows/
 *.exe
 *_update.zip
 
+# Verification runs. The skill keeps proof here; it is not source.
+.cursor/skills/verify-aml-intelligence/evidence/
+
 # Data, keys and anything that could hold customer information — never in version control
 *.sqlite3
 *.sqlite3-*
