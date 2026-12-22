@@ -152,8 +152,12 @@ def parse(pages, formats=None):
             counter[l] += 1
     boiler = set()
     if n_pages >= 2:
+        from ..identity.context import PATTERNS, OFFICE, RELATIVE
         for l, c in counter.items():
             if c >= max(2, int(n_pages * 0.6 + 0.5)) and not _match_field(l)[0] and not _NUMBERED_SCORE.match(l) and not _NAME_HEADER.match(l):
+                # Common relatives and roles can recur on many distinct records.
+                if any(rx.match(l) for _, rx in PATTERNS) or OFFICE.search(l) or RELATIVE.search(l):
+                    continue
                 boiler.add(l)
     result['boilerplate'] = sorted(boiler)[:50]
 

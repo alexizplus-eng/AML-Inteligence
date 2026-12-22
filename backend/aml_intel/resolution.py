@@ -165,6 +165,9 @@ def environment(svc,cid,p,cfg):
         reasons.append('A current check of all configured official lists with no hits is required.')
     if (cfg['require_search'] or search) and (not search.get('complete') or search.get('stale') or search.get('leads')!=0):
         reasons.append('The public search is incomplete or has leads to review.')
+    from .research.report import blocks_exclusion
+    if blocks_exclusion(svc,cid):
+        reasons.append('The report search has open leads or incomplete coverage.')
     if svc.db.one('SELECT 1 FROM findings WHERE case_id=? LIMIT 1',(cid,)):
         reasons.append('Research findings require a person to review this case.')
     if svc.db.one('SELECT 1 FROM tasks WHERE case_id=? AND done=0 LIMIT 1',(cid,)):
@@ -192,7 +195,8 @@ def eligible(p,k,cfg,env):
             or k.get('links') or k.get('parent_ids') or k.get('prior_clearance') or k.get('finding_count')):
         return False
     x=k['resolution']
-    if (x['flags'] or x['strong'] or x['partials'] or x['additional'] or x['code']!='likely'
+    if (x['flags'] or x['age_concern'] or x['strong'] or x['partials'] or x['additional'] or x['code']!='likely'
+            or any(t['key']=='parent_unspecified' or t['status'] in ('verify','partial','variation') for t in x['comparisons'])
             or any(t['status']=='exact' for t in x['comparisons']) or k['triage'].get('extra')
             or re.search(r'positive|sanction|pep|confirmed|escalat',k.get('provider_classification') or '',re.I)):
         return False
@@ -230,6 +234,43 @@ def eligible(p,k,cfg,env):
     return True
 
 
+def focus(k, x):
+    """Order the review desk without changing any decision or closure condition."""
+    decision = k.get('decision') or {}
+    parent = next((v for v in x['comparisons'] if v['parent_difference'] or
+                   (v['key'] in ('father_name','mother_name') and v['status']=='contradictory')), None)
+    timed = next((v for v in x['timeline'] if v['concern']), None)
+    clues = []
+    if timed:
+        age = 'Before birth' if timed['age']=='Before birth' else 'Age '+timed['age']
+        clues.append(f"{age} in {timed['date']}. {timed['description']}")
+    if parent:
+        clues.append(f"{parent['label']} differs. Customer record: {parent['customer']}. Report: {parent['listed']}.")
+    if x['conflicts']:
+        clues.append('Conflicting ' + ', '.join(x['conflicts']) + '.')
+    if k['review']['complete']:
+        bucket = 'confirmed' if x['code']=='positive' else 'excluded'
+    elif decision or k.get('draft') or k.get('finding_count') or k.get('warnings') or k['triage'].get('check_boundary'):
+        bucket = 'review'
+    elif x['strong'] or x['partials'] or x['additional']:
+        bucket = 'review'
+    elif x['flags'] or x['age_concern']:
+        bucket = 'sensitive'
+    elif clues:
+        bucket = 'differences'
+    elif x['code']=='potential':
+        bucket = 'review'
+    else:
+        bucket = 'evidence'
+    reason = ' '.join(clues) or x['explanation']
+    if x['strong'] and clues:
+        reason = 'Agrees on ' + ', '.join(x['strong']) + '. ' + reason
+    if decision.get('review_status') in ('Awaiting supervisor approval','Returned to analyst'):
+        reason = decision['review_status'] + '. ' + reason
+    return dict(bucket=bucket, reason=reason, parent=bool(parent), chronology=bool(timed),
+                page=timed.get('page') if timed else parent['evidence'][0].get('page') if parent else None)
+
+
 def annotate(profile,records,cfg):
     for k in records:
         x=k['resolution']=context.describe(profile,k,cfg)
@@ -245,6 +286,7 @@ def annotate(profile,records,cfg):
         x['queue']=('matches' if x['code'] in ('positive','potential') else
                     'excluded' if x['code'] in ('auto','excluded') else 'followup')
         x['next']=k['review']['next']
+        x['focus']=focus(k,x)
 
 
 def run(svc,cid,reason,allow=True):
@@ -377,7 +419,9 @@ def overview(svc,case):
             item['links']=crosslinks(dict(title=item['title'],detail=f.get('extract','')),case['candidates'])
     state=svc.db.one("SELECT created_at,id FROM identity_events WHERE case_id=? AND kind='assessment' ORDER BY id DESC LIMIT 1",(cid,))
     token=fingerprint([p,queries]) if queries and not case['is_demo'] and not st.get('offline_mode') else None
-    return dict(counts=dict(Counter(k['resolution']['code'] for k in case['candidates'])),
+    from .research.report import summary as report_summary
+    return dict(report_search=report_summary(svc, case, st),
+        counts=dict(Counter(k['resolution']['code'] for k in case['candidates'])),
         profile_key=pk,automatic=cfg['enabled'],scheme=cfg['scheme'],version=context.VERSION,grade=cfg['match_grade'],
         last_check=state['created_at'] if state else None,
         identity_verified=latest(svc,cid,'customer_verified').get('profile_key')==pk and latest(svc,cid,'customer_verified').get('scheme')==cfg['scheme'],

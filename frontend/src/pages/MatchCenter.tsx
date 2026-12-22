@@ -1,4 +1,5 @@
 import { ResolutionPanel } from './IdentityReview'
+import { ScreeningFocus } from './ScreeningFocus'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, Bot, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ExternalLink, FileText, Globe, Keyboard, Link2, Merge, Pencil,
@@ -31,6 +32,7 @@ export default function MatchCenter({ id }: { id?: number }) {
   const [error,setError] = useState('')
   const [sel,select] = useState<number>()
   const [overview,table] = useState(false)
+  const [summary,showSummary] = useState(false)
   const [subset,narrow] = useState('')
   const [group,queue] = useState('matches')
   const [q,search] = useState('')
@@ -50,12 +52,15 @@ export default function MatchCenter({ id }: { id?: number }) {
       if (n === serial.current) { setCase(x); setError(''); return x }
     } catch (e:any) { if (n===serial.current) setError(e.message) }
   },[id])
-  const pick = (k:any) => { saveIssue('');table(false);narrow('');queue((k.resolution?.queue||k.review.group)); select(k.id); show(''); search(''); filter(false) }
+  const pick = (k:any) => { showSummary(false);saveIssue('');table(false);narrow('');queue((k.resolution?.queue||k.review.group)); select(k.id); show(''); search(''); filter(false) }
   useEffect(() => {
     narrow('');search('');filter(false);show('')
     loadCase().then(x => {
       if (!x) return
       const k = x.candidates.find((v:any) => v.id===Number(route.query.get('c')))
+      const largeFollowup=route.query.get('queue')==='followup' && x.candidates.length>12 &&
+        !x.candidates.some((v:any)=>v.resolution.focus.bucket==='review' && v.resolution.queue!=='followup')
+      showSummary(!k && x.candidates.length>0 && (x.candidates.length>12 || route.query.has('screen') || !x.is_demo) && (!route.query.has('queue')||largeFollowup))
       if (k) pick(k)
       else { table(x.candidates.length>12); queue(queues.find(a=>a[0]===route.query.get('queue'))?.[0] || 'matches'); select(undefined) }
     })
@@ -141,7 +146,7 @@ export default function MatchCenter({ id }: { id?: number }) {
   useEffect(()=>{
     const key = (e:KeyboardEvent)=>{
       if (mode==='decision' && (e.ctrlKey||e.metaKey) && e.key==='Enter' && document.querySelectorAll('[role=dialog]').length===1) { e.preventDefault(); void save() }
-      if(overview || mode || document.querySelector('[role=dialog]')) return
+      if(summary || overview || mode || document.querySelector('[role=dialog]')) return
       if(e.altKey && ['ArrowDown','ArrowUp'].includes(e.key)) { e.preventDefault(); move(e.key==='ArrowDown'?1:-1) }
     }
     window.addEventListener('keydown',key); return ()=>window.removeEventListener('keydown',key)
@@ -195,9 +200,13 @@ export default function MatchCenter({ id }: { id?: number }) {
     {k.triage.sensitive&&!k.review.complete&&<span className="sensitive-label">Priority</span>}
     {(drafts.current.get(k.id)?.rationale || (!drafts.current.has(k.id)&&k.draft)) && ' Draft'}</div></button>
   const a = cand?.assessment
+  if(summary && records.length && c.id===id) return <ScreeningFocus key={id} c={c} pick={pick}
+    afterUpload={route.query.get('screen')==='import'} full={()=>{showSummary(false);view('matches')}}
+    refresh={async()=>{await loadCase();reloadCases()}}/>
   return <div className="review-shell">
     <div className="row"><button className="btn sm" onClick={()=>go('case/'+id)}><ChevronLeft size={15}/>Case</button>
-      <h2>Match review</h2><span className="muted small">{records.length} records checked for {c.profile.full_name}</span>
+      <h2>Match review</h2>{!!records.length&&<button className="btn sm" onClick={()=>showSummary(true)}>Screening summary</button>}
+      <span className="muted small">{records.length} records checked for {c.profile.full_name}</span>
       <span className="spacer"/>
       {c.status!=='Closed'&&records.length>0&&<>
         {records.length>1&&<button className="btn ghost sm" onClick={()=>{mark([]);show('merge')}}><Merge size={14}/>Merge</button>}
@@ -260,6 +269,9 @@ export default function MatchCenter({ id }: { id?: number }) {
             <button className="btn sm icon" aria-label="Previous record" title="Previous · Alt + Up" disabled={idx<1} onClick={()=>move(-1)}><ChevronLeft size={16}/></button>{idx+1} of {list.length}<button className="btn sm icon" aria-label="Next record" title="Next · Alt + Down" disabled={idx===list.length-1} onClick={()=>move(1)}><ChevronRight size={16}/></button></div>
           <div className="small muted">Customer · {c.profile.full_name} &nbsp; / &nbsp; Record #{cand.seq} · {cand.document_name || 'Manual entry'}</div>
           <p><b>Why it appeared</b> &nbsp; {cand.triage.detail||a.preliminary.rationale}</p>
+          {(cand.resolution?.focus?.parent||cand.resolution?.focus?.chronology)&&<Alert tone="warn">
+            {cand.resolution.focus.reason} {cand.resolution.focus.page&&<button className="btn sm" onClick={()=>evidence(cand.document_id,cand.resolution.focus.page)}>Check page {cand.resolution.focus.page}</button>}
+          </Alert>}
           {cand.triage.check_boundary&&<Alert tone="warn">Earlier extraction includes text from another entry. Verify the record boundary on the original page before deciding.</Alert>}
           <Listing k={cand} evidence={evidence}/>
           {cand.decision&&<p><b>{cand.decision.analyst} · {cand.decision.label}</b> &nbsp;{cand.decision.rationale} {cand.decision.reviews?.[cand.decision.reviews.length-1]?.comment}</p>}
