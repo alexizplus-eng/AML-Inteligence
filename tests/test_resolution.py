@@ -249,6 +249,22 @@ class ResolutionTests(unittest.TestCase):
         with self.assertRaises(Invalid):
             proactive.candidate_terms(case,dict(k,name='Elena AB19872221'))
 
+    def test_surname_first_search_keeps_identifier_guards(self):
+        case = self.case()
+        k = dict(name='Varga, Elena', attributes={'aliases': [
+            {'value': 'Varga, Elsa'}, {'value': 'Varga, Passport ZZ71446280'}]})
+        names = proactive.candidate_terms(case, k)
+        self.assertEqual(names[0], 'Elena Varga')
+        self.assertIn('Elsa Varga', names)
+        self.assertNotIn('ZZ71446280', str(names))
+        st = dict(research_sources=['Wikidata'])
+        self.assertEqual(proactive.plan(dict(PROFILE, full_name=k['name']), st)['Wikidata'][0], names[0])
+        for unsafe in ('Varga, AB19872221', 'Passport, Elena', 'Varga, Elena, unrelated', 'Varga,'):
+            with self.subTest(unsafe=unsafe):
+                with self.assertRaises(Invalid):
+                    proactive.candidate_terms(case, dict(k, name=unsafe))
+                self.assertEqual(proactive.plan(dict(PROFILE, full_name=unsafe), st), {})
+
     def test_local_ai_suggestions_require_text(self):
         import json
         from aml_intel.identity.document_read import local_fields

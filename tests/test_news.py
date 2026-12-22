@@ -322,11 +322,21 @@ def test_fetch_retries_with_backoff(monkeypatch):
 # ------------------------------------------------------------------ scheduler
 def test_scheduler_respects_switches_and_offline(env):
     svc, news, web = env
+    # List comparisons use the sanctions cache, independently of the news page fetcher.
+    requested = []
+
+    def unavailable_list(data_dir, key):
+        requested.append(key)
+        raise OSError('Simulated list outage')
+
+    news.list_loader = unavailable_list
     assert NewsScheduler(news, offline=lambda: True).run_once() == []
     news.set_settings(auto_refresh=False)
     assert NewsScheduler(news).run_once() == []
+    assert not requested
     news.set_settings(auto_refresh=True)
     done = dict(NewsScheduler(news).run_once())
+    assert set(requested) == {s['list_key'] for s in catalogue.SOURCES.values() if s['kind'] == 'list_diff'}
     automatic = {k for k, v in catalogue.SOURCES.items() if v['kind'] != 'manual'}
     assert done[OFAC] == 'ok' and done[FR] == 'ok' and set(done) == automatic      # manual-import channels are never fetched
     assert {d[0] for d in NewsScheduler(news).run_once()} <= set(catalogue.SOURCES) - {OFAC, FR}   # only failed ones retry (back-off)

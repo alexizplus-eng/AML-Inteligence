@@ -125,6 +125,21 @@ def test_risk_based_review_policy(s, monkeypatch):
         s.set_four_eyes(True, [], risk_based=True, sample_rate=150)
 
 
+def test_my_work_routes_to_pending_records(s):
+    cid = s.create_case(CUSTOMER)['id']
+    first = s.add_manual_candidate(cid, 'Other Example')
+    second = s.add_manual_candidate(cid, 'Different Example')
+
+    def link():
+        return next(i['link'] for i in workqueue.build(s)['items'] if i['kind'] == 'hits' and i['case_id'] == cid)
+
+    assert link() == f'match/{cid}?queue=followup'
+    s.save_decision(cid, first['id'], 'False Positive', FP)
+    assert link() == f"match/{cid}?c={second['id']}"
+    s.add_manual_candidate(cid, CUSTOMER['full_name'], {'dob': CUSTOMER['dob']})
+    assert link() == f'match/{cid}'
+
+
 def test_case_owner_target_date_and_my_work(s, monkeypatch):
     monkeypatch.setattr(dbmod, 'CURRENT_ACTOR', dbmod.CURRENT_ACTOR)
     tok = dbmod.CURRENT_ACTOR.set('anna')

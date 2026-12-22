@@ -19,6 +19,13 @@ def client(tmp_path):
     return TestClient(app)
 
 
+@pytest.fixture
+def offline_client(client):
+    # A fresh workspace has no cached lists. Never wait for live providers in these tests.
+    assert client.put('/api/settings', headers=H, json=dict(offline_mode=True)).status_code == 200
+    return client
+
+
 def wait(client, job):
     for _ in range(300):
         j = client.get(f'/api/jobs/{job["id"]}', headers=H).json()
@@ -38,7 +45,8 @@ def test_token_and_host_guard(client, tmp_path):
     assert r.headers['x-content-type-options'] == 'nosniff'
 
 
-def test_demo_workflow_end_to_end(client):
+def test_demo_workflow_end_to_end(offline_client):
+    client = offline_client
     cid = client.post('/api/demo/load', headers=H).json()['case_id']
     case = client.get(f'/api/cases/{cid}', headers=H).json()
     assert case['is_demo'] and len(case['candidates']) == 4
@@ -105,8 +113,8 @@ def test_research_requires_consent_and_preserves_partial_results(client):
     assert any(a['action'] == 'research.consent' and 'candidate names only' in a['detail'] for a in audit)
 
 
-def test_offline_mode_blocks_research(client):
-    client.put('/api/settings', headers=H, json=dict(offline_mode=True))
+def test_offline_mode_blocks_research(offline_client):
+    client = offline_client
     cid = client.post('/api/cases', headers=H, json=dict(profile=dict(full_name='Beta Demo'))).json()['id']
     kid = client.post(f'/api/cases/{cid}/candidates', headers=H, json=dict(name='Beta Demo')).json()['id']
     r = client.post(f'/api/cases/{cid}/research', headers=H, json=dict(candidate_ids=[kid], consent=True))
@@ -156,9 +164,11 @@ def test_delete_requires_typed_reference(client):
     assert client.delete(f'/api/cases/{r["id"]}?confirm={r["ref"]}', headers=H).status_code == 200
 
 
-def test_bulk_endpoint_validation(client):
+def test_bulk_endpoint_validation(offline_client):
+    client = offline_client
     assert client.post('/api/bulk', headers=H, files={'file': ('x.txt', b'nothing', 'text/plain')}).status_code == 400
     r = client.post('/api/bulk', headers=H, files={'file': ('x.csv', b'name,type\nZeta Demo,Individual\n', 'text/csv')}).json()
     j = wait(client, r)
     assert j['status'] == 'completed' and j['result']['results'][0]['status'] == 'Incomplete coverage'
+    assert set(j['result']['results'][0]['sources'].values()) == {'Unavailable'}
     assert client.get(f'/api/bulk/{r["id"]}/export?format=csv', headers=H).status_code == 200

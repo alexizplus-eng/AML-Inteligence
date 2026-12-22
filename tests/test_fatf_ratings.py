@@ -102,7 +102,9 @@ def test_versions_notices_and_scores(mon):
     with pytest.raises(R.RatingsError, match='older than'):
         mon.ratings.import_bytes(workbook('1 January 2026', [('Austria', 'MER', '2026-04', 'FATF', IO_A, TC_A)]), 'old.xlsx')
     s = mon.summary()
-    assert s['ratings'] and 'new FATF ratings file' in s['message'] or s['state'] == 'unknown'
+    assert s['state'] == 'unknown'  # A ratings import alone cannot verify the lists.
+    assert len(s['ratings']) == 2 and all(r['imported_at'].startswith(s['day']) for r in s['ratings'])
+    assert not mon.summary('2026-12-15')['ratings']
     assert '[HIGH] Austria' in mon.summary_text()
     audit = mon.db.query("SELECT detail FROM audit WHERE action='fatf.ratings_import'")
     assert len(audit) == 2

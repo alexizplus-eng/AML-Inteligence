@@ -150,10 +150,13 @@ def test_disclosure_is_required_and_bound_to_the_request(tmp_path, monkeypatch):
     kid = case['candidates'][0]['id']
     r = c.post(f'/api/cases/{cid}/research', json=dict(candidate_ids=[kid], sources=['Wikidata'], consent=True))
     assert r.status_code == 400 and 'confirm' in r.json()['detail']                                   # consent tick alone is not enough
-    p = c.post('/api/disclosure/preview', json=dict(action='research', case_id=cid, params=dict(candidate_ids=[kid], sources=['Wikidata', 'UN News RSS']))).json()
+    preview = c.post('/api/disclosure/preview', json=dict(action='research', case_id=cid, params=dict(candidate_ids=[kid], sources=['Wikidata', 'UN News RSS'])))
+    assert preview.status_code == 200, preview.text
+    p = preview.json()
     wd = next(i for i in p['items'] if i['destination'] == 'Wikidata')
     rss = next(i for i in p['items'] if i['destination'] == 'UN News RSS')
     assert wd['hosts'] == ['www.wikidata.org'] and wd['personal'] and wd['data'] and all(d['field'] == 'search name' for d in wd['data'])
+    assert wd['data'][0]['value'] == 'Alexandra Maria KONSTANTINOU'
     assert not rss['personal'] and rss['data'] == []
     r = c.post(f'/api/cases/{cid}/research', json=dict(candidate_ids=[kid], sources=['Wikidata'], disclosure_id=p['id']))
     assert r.status_code == 400 and 'differs' in r.json()['detail']                                   # parameters changed after confirming
