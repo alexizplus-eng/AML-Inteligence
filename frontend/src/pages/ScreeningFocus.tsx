@@ -10,7 +10,7 @@ import './screening.css'
 
 const views = [
   ['review','Review first','Check the evidence before confirming a match.'],
-  ['sensitive','Risk flags','Verify the reported role and timeline. A relative may be the person in office.'],
+  ['sensitive','Risk flags','Check priority alerts first. Verify the listing, the dates and whether a role belongs to the person or a relative.'],
   ['differences','Differences','A different parent name or a single conflicting detail cannot clear a record on its own. Check the original.'],
   ['evidence','Name only','These names have no corroborating identifier. Request evidence for a group or compare a record.'],
   ['confirmed','Positive matches','Identity confirmed through the review process.'],
@@ -22,6 +22,7 @@ const label = (k:any) => {
   if(k.review.complete) return x.code==='positive'?'Positive Match':x.code==='auto'?'Auto-excluded':'Excluded'
   if(k.decision?.review_status==='Awaiting supervisor approval') return 'Awaiting approval'
   if(x.code==='potential') return 'Possible Match'
+  if(x.focus.priority) return 'Priority alert'
   if(x.focus.links?.length) return 'Web lead'
   if(x.focus.chronology) return 'Check dates'
   if(x.focus.parent) return 'Check parent'
@@ -46,13 +47,14 @@ export function ScreeningFocus({c,pick,refresh,full,afterUpload}:any){
   const records=rows.filter(k=>focus(k).bucket===selected&&
     [k.name,k.seq,k.document_name,focus(k).reason,...(k.attributes.reference_id||[]).map((v:any)=>v.value)]
        .join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
-    .sort((a,b)=>b.resolution.grade-a.resolution.grade||Number(!!focus(b).links)-Number(!!focus(a).links)||a.seq-b.seq)
+    .sort((a,b)=>Number(focus(b).priority)-Number(focus(a).priority)||b.resolution.grade-a.resolution.grade||Number(!!focus(b).links)-Number(!!focus(a).links)||a.seq-b.seq)
   const open=rows.filter(k=>!k.review.complete).length
+  const priority=rows.filter(k=>focus(k).priority&&focus(k).bucket==='sensitive').length
   const groups=new Map<string,any[]>()
   for(const k of records){
     // These are expandable display groups only. No identity or decision is shared.
     const group=['evidence','sensitive','differences'].includes(selected)&&!k.draft&&!k.decision&&!k.finding_count&&!k.warnings?.length
-    const key=group?JSON.stringify([k.name.toLowerCase(),focus(k).reason,k.document_id,label(k)]):'id'+k.id
+    const key=group?JSON.stringify([k.name.toLowerCase(),focus(k).priority,k.triage.reason?.value,k.triage.risk_line?.text,focus(k).reason,k.document_id,label(k)]):'id'+k.id
     if(!groups.has(key))groups.set(key,[])
     groups.get(key)!.push(k)
   }
@@ -90,7 +92,7 @@ export function ScreeningFocus({c,pick,refresh,full,afterUpload}:any){
   const finished=async(msg?:string)=>{close();if(msg)toast(msg,'ok');await refresh();choose('')}
   const row=(k:any)=><div className="screen-line" key={k.id}>
     <div><strong>{k.name}</strong><div className="muted small">#{k.seq} · {k.document_name||'Manual entry'} {k.pages?.length?' · p. '+k.pages.join(', '):''}</div></div>
-    <div><Badge tone={k.review.complete?'info':k.resolution.code==='potential'?'warn':'muted'}>{label(k)}</Badge>
+    <div><Badge tone={k.review.complete?'info':focus(k).priority?'bad':k.resolution.code==='potential'?'warn':'muted'}>{label(k)}</Badge>
       <p>{k.review.complete?k.decision?.rationale:focus(k).reason}</p>
       {focus(k).links?.map((link:any)=><a className="screen-source" key={link.id} target="_blank" rel="noopener noreferrer" href={link.url}>Unverified · {link.title}</a>)}</div>
     <button className="btn sm" onClick={()=>pick(k)}>Compare <ChevronRight size={14}/></button>
@@ -106,6 +108,7 @@ export function ScreeningFocus({c,pick,refresh,full,afterUpload}:any){
       {!closed&&<div className="row"><button className="btn" disabled={!!busy} onClick={()=>setDialog('id')}>Check ID document</button>
         <button className="btn primary" disabled={!!busy} onClick={()=>action('local')}><UserSearch size={16}/>Recheck case</button></div>}</section>
     {c.documents.some((d:any)=>d.warnings?.length||d.injection)&&<Alert tone="warn">Some report pages need verification. <button className="btn sm" onClick={()=>go('analysis/'+c.id)}>Check reports</button></Alert>}
+    {priority>0&&selected!=='sensitive'&&<Alert tone="warn">{priority} priority {priority===1?'alert needs':'alerts need'} attention in Risk flags. <button className="btn sm" onClick={()=>{choose('sensitive');search('');more(25)}}>Check alerts</button></Alert>}
     <section className="card screen-search"><Globe size={19}/><div>
       <b>Google search</b> {web.leads>0&&<button className="btn sm" onClick={()=>go('evidence/'+c.id)}>{web.leads} unverified leads · {web.linked} linked records</button>}
       <div className="small muted">{web.stale?'The case changed or the search expired. ':web.interrupted?'The previous check is incomplete. ':''}
@@ -127,7 +130,7 @@ export function ScreeningFocus({c,pick,refresh,full,afterUpload}:any){
           {count(selected)>6&&<input className="input" type="search" aria-label="Filter this group" placeholder="Find name, record number or reason" value={filter} onChange={e=>{search(e.target.value);more(25)}}/>}
         </div>
         {Array.from(groups.entries()).slice(0,limit).map(([key,items])=>items.length===1?row(items[0]):
-          <details className="screen-cluster" key={key}><summary><strong>{items[0].name} · {items.length} records</strong><p>{focus(items[0]).reason}</p><small>Expand to check each source separately</small></summary>{items.map(row)}</details>)}
+          <details className="screen-cluster" key={key}><summary>{focus(items[0]).priority&&<Badge tone="bad">Priority alert</Badge>} <strong>{items[0].name} · {items.length} records</strong><p>{focus(items[0]).reason}</p><small>Expand to check each source separately</small></summary>{items.map(row)}</details>)}
         {!groups.size&&<p className="screen-tools">{filter?'Nothing matches this filter.':open?'No records here. Other checks remain open.':'No records in this group.'}</p>}
         {limit<groups.size&&<button className="btn" onClick={()=>more(limit+25)}>Show more ({groups.size-limit} left)</button>}
       </div>

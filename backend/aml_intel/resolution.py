@@ -265,9 +265,22 @@ def focus(k, x):
     reason = ' '.join(clues) or x['explanation']
     if x['strong'] and clues:
         reason = 'Agrees on ' + ', '.join(x['strong']) + '. ' + reason
+    priority = bool(k['triage']['sensitive'] and not k['review']['complete'])
+    if not k['review']['complete'] and x['flags']:
+        listed = (k['triage'].get('reason') or {}).get('value')
+        risk = (k['triage'].get('risk_line') or {}).get('text')
+        if k['triage'].get('check_boundary'):
+            reason = 'Possible overlap with another record. Verify the page boundary. ' + reason
+        elif listed or risk:
+            labels = [str(listed)] if listed else []
+            if risk and (not listed or str(listed).casefold() not in risk.casefold()):
+                labels.append(risk)
+            reason = 'Report listing · ' + ' / '.join(labels)[:250] + '. ' + reason
+        elif priority:
+            reason = 'Sensitive listing. Check the original source. ' + reason
     if decision.get('review_status') in ('Awaiting supervisor approval','Returned to analyst'):
         reason = decision['review_status'] + '. ' + reason
-    return dict(bucket=bucket, reason=reason, parent=bool(parent), chronology=bool(timed),
+    return dict(bucket=bucket, reason=reason, priority=priority, parent=bool(parent), chronology=bool(timed),
                 page=timed.get('page') if timed else parent['evidence'][0].get('page') if parent else None)
 
 

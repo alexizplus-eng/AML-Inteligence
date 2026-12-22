@@ -64,6 +64,10 @@ class GroupChecks(unittest.TestCase):
     def test_363(self):
         c=self.load(363)
         self.assertEqual(c['triage']['groups'],dict(full=29,partial=309,priority=25))
+        flags=[k['resolution']['focus'] for k in c['candidates']]
+        self.assertEqual(sum(f['priority'] for f in flags),25)
+        self.assertTrue(all('Enforcement:Terrorism' in f['reason'] for f in flags if f['priority']))
+        self.assertTrue(all('PEP: Family Member' in f['reason'] for f in flags if not f['priority']))
         from aml_intel.reports import builder
         shortlist=builder.build(self.s,self.cid,scope='shortlist')
         self.assertEqual(len(shortlist['candidates']),29)
