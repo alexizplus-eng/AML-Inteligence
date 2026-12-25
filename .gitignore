@@ -34,3 +34,4 @@ backend/aml_intel/data/*
 
 # Large media (keep presentation videos outside the repository or use Git LFS)
 *.mp4
+browser/node_modules/

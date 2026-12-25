@@ -54,6 +54,48 @@ def test_family_and_dates(case):
     assert not any(k['decision'] for k in rows)
 
 
+def test_country_focus_is_a_view_and_preserves_every_hit(case):
+    client,s,cid=case
+    s.update_profile(cid,dict(PROFILE,nationalities=['Cyprus','Pakistan'],residence_country='ZA'))
+    rows=[['Nationality: Greek','Category: Fraud'],
+          ['Country: South Africa','Category: Fraud'],['Nationality: GBR; CYP'],
+          ['Country: Canada','Category: Sanctions'],['Country: Canada','Reason listed: Terrorism'],
+          ['Risk: Fraud'],['Country: Unknown'],['Country: Canada','Category: PEP family member'],
+          ['Country: CAN','Date of birth: 1987-08-26'],['Country: Canada','Notes: Listed by OFAC'],
+          ['Country: Kenya','Incident country: Pakistan'],['Nationality: Canada; Unverified'],
+          ['Country: France','Category: Adverse Media: Fraud'],['Occupation: Terrorist financing'],
+          ['Country: United Kingdom','Risk: Fraud','Notes: Subject to an asset freeze'],
+          ['Nationality: Pakistan (PAK)'],['Country of birth: Italy'],
+          ['Offence country: Canada','Category: Fraud'],['Country: IN','Category: Fraud']]
+    s.add_document(cid,'Training.pdf',make_report(rows),ocr_enabled=False)
+    records=client.get(f'/api/cases/{cid}').json()['candidates']
+    assert len(records)==len(rows)
+    views=[k['resolution']['focus'] for k in records]
+    routes=[f['country']['route'] for f in views]
+    assert [i+1 for i,r in enumerate(routes) if r=='other']==[1,13,18,19],routes
+    assert [i+1 for i,r in enumerate(routes) if r=='unclear']==[6,7,12,17],routes
+    assert [i+1 for i,f in enumerate(views) if f['priority']]==[4,5,10,14,15]
+    assert all(f['country']['route']=='main' for f in views if f['priority'])
+    assert views[10]['country']['status']=='same'
+    assert any(v['label']=='Event location' and v['page']==3 for v in views[10]['country']['sources'])
+    assert all(not k['decision'] and not k['review']['complete'] for k in records)
+    s.update_profile(cid,dict(PROFILE,nationalities=['Greece']))
+    changed=s.list_candidates(cid)
+    assert changed[0]['resolution']['focus']['country']['status']=='same'
+    assert changed[1]['resolution']['focus']['country']['route']=='other'
+    assert not any(k['decision'] for k in changed)
+
+
+def test_unknown_or_absent_customer_country_never_hides_a_result(case):
+    _,s,cid=case
+    s.add_document(cid,'Training.pdf',make_report([['Country: Canada'],['Country: Greece','Risk: Sanctions']]),ocr_enabled=False)
+    for nationality in ([],['unconfirmed']):
+        s.update_profile(cid,dict(PROFILE,nationalities=nationality))
+        views=[k['resolution']['focus'] for k in s.list_candidates(cid)]
+        assert all(v['country']['route']=='off' for v in views)
+        assert views[1]['priority']
+
+
 def test_report_search(case):
     c,s,cid=case
     s.add_document(cid,'Example.pdf',make_report([['Nationality: Cyprus'],[],[]]),ocr_enabled=False)

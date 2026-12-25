@@ -72,11 +72,16 @@ def _tables(pages, header):
     return None, []
 
 
+WC_UID = re.compile(r'\bWORLD[- ]CHECK(?: ONE)? (?:RECORD )?UID:\s*(\S+)', re.I)
+WC_REPORT = re.compile(r'\bWORLD[- ]CHECK(?: ONE)? MATCH DETAILS REPORT\b', re.I)
+WCO_UID = re.compile(r'^Entity ID\s*:?\s+(\S+)', re.I | re.M)
+
+
 def detect(pages):
     head = '\n'.join((p.get('text') or '')[:3000] for p in pages[:3])
     if re.search(r'Bridger Insight', head):
         return 'Bridger Insight XG (LexisNexis)'
-    if re.search(r'WORLD-CHECK (MATCH DETAILS REPORT|RECORD UID)', head):
+    if WC_REPORT.search(head) or WC_UID.search(head):
         return 'World-Check (LSEG)'
     if re.search(r'WorldCompliance|worldcompliance\.com', '\n'.join((p.get('text') or '') for p in pages)) and re.search(r'First Name|Entity ID', head):
         return 'WorldCompliance (LexisNexis)'
@@ -285,8 +290,8 @@ WC_KEYS = {'name': 'name', 'gender': 'gender', 'date of birth': 'dob', 'citizens
 def _wc(pages):
     L = _lines(pages)
     customer, attrs, warnings, compare = {}, {}, [], []
-    uid_line = next((l for l in L if re.search(r'WORLD-CHECK (RECORD )?UID:', l['text'])), L[0])
-    uid = re.search(r'UID:\s*(\S+)', uid_line['text'])
+    uid_line = next((l for l in L if WC_UID.search(l['text'])), L[0])
+    uid = WC_UID.search(uid_line['text'])
     if uid:
         _add(attrs, 'reference_id', uid.group(1), uid_line)
     tpage, trows = _tables(pages, 'Client/Submitted Data')
@@ -294,9 +299,9 @@ def _wc(pages):
     for r in trows:
         lab = r['label'].lower()
         key = WC_KEYS.get(lab)
-        left = r['left']
+        left = (r.get('left') or '').strip()
         mark = ''
-        if left[:1] in '✓×✗✔':
+        if left and left[0] in '✓×✗✔':
             mark, left = left[0], left[1:].strip()
         line = next((l for l in L if l['page'] == tpage and l['text'].lower().startswith(lab.split()[0])), dict(page=tpage, line=0, text=r['label']))
         if mark:
@@ -333,7 +338,10 @@ def _wc(pages):
     try:
         k0 = next(i for i, l in enumerate(L) if l['text'] == 'KEY DATA')
     except StopIteration:
-        k0 = 0
+        # A flattened comparison table includes the customer's values. Never
+        # consume the table a second time as the listed person's biography.
+        k0 = len(L)
+        warnings.append('World-Check KEY DATA was not found. Check the original profile before deciding.')
     sect, last_key = None, None
     stop = {'KEYWORDS', 'BIOGRAPHY', 'REPORTS', 'CONNECTIONS / RELATIONSHIPS', 'SOURCES', 'Legal Notice'}
     for l in L[k0 + 1:]:
@@ -501,6 +509,32 @@ def parse(pages, enabled=None):
         return None
     if enabled is not None and provider not in enabled:
         return dict(provider=None, switched_off=provider)
+    if provider in ('World-Check (LSEG)', 'WorldCompliance (LexisNexis)'):
+        # Some exports concatenate individual profile PDFs. Continuation pages
+        # can repeat the UID. Separate records only at unambiguous page breaks.
+        pattern = WC_UID if provider.startswith('World-Check') else WCO_UID
+        groups, current, previous = [], [], None
+        for page in pages:
+            ids = set(pattern.findall(page.get('text') or ''))
+            if len(ids) > 1:
+                return dict(provider=provider, candidates=[], customer={}, declared_counts=[],
+                            warnings=[f"Multiple profile IDs on page {page['page']}. Upload separate reports to avoid combining identities."])
+            uid = next(iter(ids), None)
+            if uid and previous and uid != previous:
+                groups.append(current)
+                current = []
+            current.append(page)
+            previous = uid or previous
+        groups.append(current)
+        if len(groups) > 1:
+            parts = [READERS[provider](g) for g in groups]
+            warnings = list(dict.fromkeys(w for part in parts for w in part['warnings']))
+            warnings.append('Multiple provider profiles detected. Check the page boundaries and submitted customer for each record.')
+            same = all(customer_profile(p['customer']) == customer_profile(parts[0]['customer']) for p in parts)
+            if not same:
+                warnings.append('Submitted customer details differ between profiles. Check whether these reports belong in the same case.')
+            return dict(provider=provider, candidates=[c for part in parts for c in part['candidates']],
+                        customer=parts[0]['customer'] if same else {}, declared_counts=[], warnings=warnings)
     r = READERS[provider](pages)
     r['provider'] = provider
     return r

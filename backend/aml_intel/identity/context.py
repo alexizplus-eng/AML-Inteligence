@@ -6,7 +6,7 @@ from .normalize import normalize_name, canonical_token, name_tokens
 from difflib import SequenceMatcher
 from ..triage import _own_lines
 
-VERSION='identity-2.5.1-context'
+VERSION='identity-2.5.1-context-2'
 TITLES={
  'auto':'Automatically Cleared – False Positive', 'likely':'Likely False Positive',
  'inconclusive':'Inconclusive – Manual Review Required', 'potential':'Potential Positive Match',
@@ -20,7 +20,7 @@ CUES={
  'position':('Position',r'position held|political position|position|office held|occupation'),
  'associations':('Associations',r'associations?|related companies|related persons?|linked entities|affiliations'),
  'incident':('Incident',r'incident|event|offence|offense'),
- 'event_date':('Event date',r'incident date|appointment date|date of incident|date appointed|date of appointment|event date|took office|appointed'),
+ 'event_date':('Event date',r'incident date|appointment date|date of incident|date appointed|date of appointment|event date|took office|appointed|(?:offen[cs]e|conviction|arrest) date|date of (?:the )?(?:offen[cs]e|conviction|arrest)'),
  'event_role':('Role at event',r'role at event|role at incident|incident role|position at appointment'),
  'age':('Reported age',r'age|age at incident'),
 }
@@ -31,6 +31,40 @@ RELATIVE=re.compile(r'\b(?:father|mother|brother|sister|daughter|son|spouse|wife
 DATE=r'(?:\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|(?:18|19|20)\d{2})'
 OFFICE = re.compile(r'\b(?:members?\s+of\s+(?:the\s+)?parliament|MP|minister|senator|judge|governor|ambassador|mayor|president|military general|director)\b', re.I)
 ROLE_DATE = re.compile(r'\b(?:in|since|from|on|during|appointed|elected)\s+(' + DATE + r')\b|(?:^|[(,:])\s*(' + DATE + r')(?=[)\s,:\u2013\u2014-]|$)', re.I)
+
+
+RELATED = re.compile(r'\b(?:relative|family member|associate|parent|father|mother|spouse|daughter|son|child|victim|witness|brother|sister|wife|husband)\b',re.I)
+PUBLICATION = re.compile(r'\b(?:published|updated|accessed|retrieved|reported (?:in|on)|(?:report|publication|source|entity|listing|article) date|date of (?:publication|birth)|dob|born)\b',re.I)
+DATED_EVENT = re.compile(
+    r'\b(?:appointed|elected|served as|took office|(?:incident|offen[cs]e)(?: occurred| committed)?|'
+    r'committed|convicted|arrested|sentenced|charged)\b[^.;\n]{0,80}?'
+    r'(?:\b(?:in|on|since|from|during)\s+|:\s*)('+DATE+r')\b',re.I)
+
+
+def extra_name(profile, k):
+    """Compare complete words, retaining multiplicity. A longer name is a clue only."""
+    if profile.get('subject_type') == 'corporate':
+        return None
+    legal = [canonical_token(t) for t in name_tokens(profile.get('full_name') or '')[0]]
+    listed = name_tokens(k.get('name') or '')[0]
+    if len(legal) < 2 or len(listed) <= len(legal) or any(len(t)<2 for t in legal):
+        return None
+    remaining = list(legal)
+    extra = []
+    for token in listed:
+        word = canonical_token(token)
+        if word in remaining:
+            remaining.remove(word)
+        else:
+            extra.append(token)
+    if remaining or not extra or any(not t.isalpha() for t in extra):
+        return None
+    # A shorter listed alias or a longer customer alias can bridge the two names.
+    alias = bool(k['triage'].get('full_name'))
+    return dict(words=extra,alias=alias,
+                reason='Additional name in the report: '+' '.join(extra)+'. '+
+                ('A full name or alias also agrees. Check both versions.' if alias else
+                 'Check the full legal name, aliases and independent identifiers.'))
 
 
 def _same_parent_spelling(customer, listed):
@@ -91,6 +125,8 @@ def clues(k):
         out.setdefault(key,[]).append(dict(value=v[:450],page=page,source=src,quote=quote[:500]))
     for key in CUES:
         for x in k.get('attributes',{}).get(key,[]):
+            if key=='event_date' and (RELATED.search(x.get('evidence') or '') or PUBLICATION.search(x.get('evidence') or '')):
+                continue
             add(key,x['value'],x.get('page'),x.get('source','Report'),x.get('evidence') or '')
     lines=_own_lines(k) if (k.get('provider_claims') or {}).get('provider')=='Bridger Insight XG' else k.get('lines',[])
     for line in lines:
@@ -101,6 +137,8 @@ def clues(k):
         for key,pat in PATTERNS:
             m=pat.match(t)
             if m:
+                if key=='event_date' and (RELATED.search(t) or PUBLICATION.search(t)):
+                    break
                 add(key,m[1],page,'Report',t)
                 break
         # A relationship line can be a lead. Do not assign arbitrary mentions in narrative to the subject.
@@ -111,6 +149,8 @@ def clues(k):
         m=re.fullmatch(r'(?:son|daughter|child)\s+of\s+([^,;:|.]{3,110})[.]?',relation,re.I)
         if m and not OFFICE.search(m[1]) and not re.search(r'\d|\b(?:spouse|relative|associate|parent)\b',m[1],re.I):
             add('parent_unspecified',m[1],page,'Relationship clue',t)
+        if RELATED.search(t) or PUBLICATION.search(t):
+            continue
         role = OFFICE.search(t)
         if role and not RELATIVE.search(t) and not re.search(r'\b(?:relative|family member|associate|parent|father|mother|spouse)\b', t, re.I):
             # Keep the actual sentence and page. Do not treat a publication date as an appointment.
@@ -121,10 +161,15 @@ def clues(k):
                 if len(dates_in_line) == 1 and not re.search(r'\b(?:born|dob|published|updated)\b',t,re.I):
                     hit = dates_in_line[0]
                     add('office_date',hit[1] or hit[2],page,'Dated office in report',t)
-        m=re.search(r'\b(?:appointed|elected|served as|took office|incident occurred|convicted|arrested|offence committed)\b.{0,80}?\b(?:in|on|since|from)\s+('+DATE+r')\b',t,re.I)
-        if m and not RELATIVE.search(t):
+        m=DATED_EVENT.search(t)
+        if m and not RELATIVE.search(t) and len(re.findall(r'\b'+DATE+r'\b',t))==1:
             add('event_date',m[1],page,'Narrative date',t)
     return out
+
+
+def country_view(profile,k,x):
+    lines=_own_lines(k) if (k.get('provider_claims') or {}).get('provider')=='Bridger Insight XG' else k.get('lines',[])
+    return countries.country_view(profile,k,x,lines)
 
 
 def describe(profile,k,policy):
@@ -194,15 +239,16 @@ def describe(profile,k,policy):
             age_concern=True
         elif lo<0:
             message='Birth and event ranges overlap. Check full dates.'
-        elif hi<18 and (office or senior):
+        elif hi<18 and (office or (senior and (undated or facts.get('event_role') or re.search(r'appoint|elected|took office',e.get('quote',''),re.I)))):
             message='Unusually young for a senior position. Verify appointment, role and family relationships.'
             age_concern=True
         elif hi<18:
             message='A child at the time. Verify whether the person was a participant, relative or victim.'
+            age_concern=True
         else:
             message='Check the role and dates against the original.'
         timeline.append(dict(date=e['value'],age=age,description=message,page=e.get('page'),quote=e.get('quote',''),
-                             concern=not undated and (hi<0 or (hi<18 and (office or senior))),
+                             concern=not undated and hi<18,
                              basis='Current age, no appointment date recorded' if undated else e['source']))
     for e in facts.get('office_date',[]):
         age_line(e,office=True)
@@ -253,6 +299,7 @@ def describe(profile,k,policy):
     if decision.get('review_status') in ('Awaiting supervisor approval','Returned to analyst'):
         why+=' '+decision['review_status']+'.'
     return dict(code=code,label=TITLES[code],grade=grade,explanation=why,version=VERSION,
+                extra_name=extra_name(profile,k),senior=senior,
                 strong=strong,conflicts=conflicts,partials=possible,family=family,additional=support,
                 comparisons=compared,timeline=timeline,flags=flag,context=facts,age_concern=age_concern,
                 next=k['review']['next'])

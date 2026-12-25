@@ -57,6 +57,32 @@ def test_worldcompliance_profile():
     assert values(c, 'reason_listed') and not values(c, 'occupation')    # "Position: Convicted of…" is not an occupation
 
 
+def test_blank_submitted_cell_and_missing_key_data():
+    pages = [dict(page=1, text='World-Check One Match Details Report\nWORLD-CHECK UID: A1\n'
+                  'Date of Birth 14 Jun 1991 1992', tables=[dict(headers=['Client/Submitted Data','World-Check Data'],
+                  rows=[dict(label='Date of Birth',left='',right='1992')])])]
+    r = parser.parse(pages)
+    assert values(r['candidates'][0], 'dob') == ['1992']
+    assert not r['customer'] and any('KEY DATA' in w for w in r['warnings'])
+
+
+@pytest.mark.parametrize('fixture,uid', [(WC, P['wc_uid']), (WCO, P['entity'])])
+def test_joined_profiles_keep_their_own_pages(fixture, uid):
+    a = reader.extract_pages(fixture)
+    b = [dict(page=p['page'] + len(a), text=p['text'].replace(str(uid), 'OTHER123'), tables=p['tables']) for p in a]
+    r = parser.parse(a+b)
+    first, second = r['candidates']
+    assert values(first, 'reference_id') == [str(uid)]
+    assert values(second, 'reference_id') == ['OTHER123']
+    assert max(first['pages']) < min(second['pages'])
+    assert any('Multiple provider profiles' in w for w in r['warnings'])
+
+
+def test_two_profile_ids_on_same_page_require_manual_check():
+    r = parser.parse([dict(page=1,text='WORLD-CHECK RECORD UID: A\nKEY DATA\nName Person A\nWORLD-CHECK RECORD UID: B')])
+    assert not r['candidates'] and any('Multiple profile IDs' in w for w in r['warnings'])
+
+
 def test_name_connector_bin():
     assert names.compare_pair(P['name'], P['listed'])['key'] == 'exact'
 

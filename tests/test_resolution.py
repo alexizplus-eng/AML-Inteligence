@@ -173,6 +173,46 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual(x['timeline'][0]['age'],'7–8')
         self.assertTrue(x['age_concern'])
         self.assertTrue(x['family'])
+
+    def test_longer_name_requires_independent_evidence(self):
+        self.s.update_profile(self.cid,dict(PROFILE,full_name='Mohammed Khan',dob='2002-08-26'))
+        rows=[[], RULE_OUT, RULE_OUT+['Category: PEP'], ['Aliases: Mohammed Khan'],
+              ['Offense date: 2010'], ['Offence: Fraud in 2010'], ['Incident date: 1998'],
+              ['Notes: Son of a minister elected in 2010'], ['Source date: 2010'],
+              ['Date of birth: 2002-08-26'], ['Notes: Father arrested in 2010'],
+              ['Notes: Published in 2010'], ['Occupation: Member of Parliament in 2010'],
+              ['Notes: Committed fraud in 2010'], ['Offense date: 2010']+RULE_OUT]
+        pages=[]
+        for i,row in enumerate(rows):
+            if not i%5:
+                pages.append([f'{len(rows)} matches found'] if not i else [])
+            pages[-1].extend([f'Match {i+1}: Muhammad Ali Khan','Entity type: Individual',
+                              f'Reference ID: R-{1001+i}',*row])
+        self.s.add_document(self.cid,'Fictional.pdf',make_pdf(pages),ocr_enabled=False)
+        doc=self.case()['documents'][0]
+        self.enable()
+        self.screen()
+        self.approve()
+        self.assertEqual(self.approve(doc)['automatic'],1)
+        records=sorted(self.case()['candidates'],key=lambda x:x['seq'])
+        self.assertEqual([k['seq'] for k in records if k['decision']],[2])
+        self.assertEqual(records[1]['decision']['decision'],'False Positive')
+        focus=[k['resolution']['focus'] for k in records]
+        self.assertEqual(focus[0]['bucket'],'differences')
+        self.assertEqual(focus[0]['extra_name']['words'],['ali'])
+        self.assertEqual(focus[3]['bucket'],'review')
+        self.assertTrue(focus[3]['extra_name']['alias'])
+        self.assertEqual(focus[9]['bucket'],'review')
+        for i in [4,5,12,13,14]:
+            self.assertTrue(focus[i]['chronology'],i)
+            self.assertIn('2010',focus[i]['reason'])
+            self.assertIn('7',focus[i]['reason'])
+        self.assertIn('Before birth',focus[6]['reason'])
+        for i in [7,8,10,11]:
+            self.assertFalse(focus[i]['chronology'],i)
+        from aml_intel.identity.context import extra_name
+        for name in ['Muhammad bin Khan','Khan Mohammed','Mohammed Ali','Mr Muhammad Khan']:
+            self.assertIsNone(extra_name(dict(full_name='Mohammed Khan'),dict(name=name,triage={})))
     def test_exports(self):
         from aml_intel.reports import builder
         self.add([['Date of birth: 1987-08-26','Father name: Daniel Varga'],RULE_OUT,[]])

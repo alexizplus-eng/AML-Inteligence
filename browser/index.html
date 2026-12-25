@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%HASH%%' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AML Intelligence · Screening</title>
+<style>%%CSS%%</style></head>
+<body>
+<header><div class="wrap bar"><svg width="35" height="38" viewBox="0 0 36 40" fill="none" aria-hidden="true"><path d="M18 2L33 8V19Q33 32 18 38Q3 32 3 19V8Z" fill="#087f76"/><path d="m11 19 5 5 10-11" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="brand">AML Intelligence<small>Screening workspace</small></div>
+<span class="secure"><i></i> Offline · This tab only</span><div class="push"></div>
+<button id="resume">Open case</button><button id="save">Save case</button><button id="clear" class="plain">New case</button><button id="help" class="plain">Help</button></div></header>
+<main class="wrap">
+<noscript>JavaScript is required. Ask IT for the approved web version.</noscript>
+<section id="status" role="status" aria-live="polite">Starting local screening… If scripts are blocked, ask IT for the web version.</section>
+<div id="error" role="alert" hidden></div>
+<section id="setup">
+<div class="bar title"><div><h1>Screen a customer</h1><p>Read screening reports, compare identities and find records that need review.</p></div><div class="push"></div><button id="sample">Try fictional reports</button></div>
+<div class="layout">
+<article class="card">
+<h2><b class="step">1</b> Screening reports</h2>
+<p>Choose one or more PDFs. Keep separate customers in separate cases.</p>
+<button id="drop" type="button"><svg aria-hidden="true" width="38" height="43" viewBox="0 0 38 43" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3H23L33 13V38Q33 40 31 40H6Q4 40 4 38V5Q4 3 6 3ZM23 3V13H33M12 25L19 18L26 25M19 18V32"/></svg><strong>Choose or drop PDF reports</strong><span>Up to 40 MB and 500 pages per file</span></button>
+<input type="file" id="pdf" accept=".pdf,application/pdf" multiple hidden>
+<label class="tick"><input type="checkbox" id="ocr" checked> Read scanned pages with local OCR <small>English · up to 40 pages</small></label>
+<div id="files"></div>
+<div id="supported"><small>Supported layouts</small><ul><li>LexisNexis Bridger Insight XG</li><li>LSEG World-Check One · Match Details</li><li>LexisNexis WorldCompliance · Profile</li></ul></div>
+</article>
+<article class="card">
+<div class="bar"><h2><b class="step">2</b> Customer details</h2><div class="push"></div><select id="type" aria-label="Customer type"><option value="individual">Individual</option><option value="corporate">Company</option></select></div>
+<p>Verify the customer against the original. Leave unknown fields blank.</p>
+<div id="suggestions"></div>
+<button id="idscan">Read an ID or passport</button><input id="identity" type="file" accept=".pdf,.png,.jpeg,.jpg,application/pdf,image/jpeg,image/png" hidden>
+<form id="details" autocomplete="off"></form>
+<div class="bar end"><button id="compare" class="primary">Review results →</button></div>
+</article></div>
+</section>
+<section id="results" hidden>
+<div class="bar title"><div><h1 id="subject"></h1><p id="totals"></p></div><div class="push"></div><button id="edit">Reports &amp; customer</button><button id="print" class="primary">Print review</button></div>
+<div id="warnings"></div>
+<div class="bar" id="resolution"></div>
+<div class="layout review"><nav class="card" id="tabs" aria-label="Review groups"></nav>
+<article class="card" id="records"><div class="bar"><h2 id="bucket"></h2><div class="push"></div><input id="filter" type="search" placeholder="Find name or reference" aria-label="Filter this group" autocomplete="off"></div><p id="advice"></p><div id="rows"></div></article></div>
+</section>
+<footer>Local screening only. Save the encrypted case to keep your exclusions. Use the approved team service for live checks, official decisions, approvals and audit history. <button id="licenses" class="plain">Components</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="bar dialogbar"><h2 id="modalTitle"></h2><div class="push"></div><button id="close">Close</button></div><div id="modalBody"></div></dialog>
+<section id="printview"></section>
+<template id="notices"><pre>%%NOTICES%%</pre></template>
+<input type="file" id="casefile" accept=".amlcase" hidden>
+<script type="application/json" id="resources">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body></html>

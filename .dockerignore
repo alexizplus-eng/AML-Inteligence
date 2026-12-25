@@ -13,3 +13,8 @@ secrets
 *.sqlite3
 keystore.json
 tests
+browser
+.git
+.cursor
+.agents
+.codex

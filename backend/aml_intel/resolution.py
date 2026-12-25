@@ -194,8 +194,16 @@ def eligible(p,k,cfg,env):
     if (not v or k['decision'] or k.get('draft') or k['origin']!='extracted' or k.get('warnings') or k.get('history')
             or k.get('links') or k.get('parent_ids') or k.get('prior_clearance') or k.get('finding_count')):
         return False
+    if k['resolution']['age_concern']:
+        return False
+    return conflicting_identifiers(p,k,cfg)
+
+
+def conflicting_identifiers(p,k,cfg):
+    """Evidence check only. Never sufficient authority to decide or close a case."""
     x=k['resolution']
-    if (x['flags'] or x['age_concern'] or x['strong'] or x['partials'] or x['additional'] or x['code']!='likely'
+    if (x['flags'] or x['strong'] or x['partials'] or x['additional'] or x['code']!='likely'
+            or (x.get('extra_name') or {}).get('alias')
             or any(t['key']=='parent_unspecified' or t['status'] in ('verify','partial','variation') for t in x['comparisons'])
             or any(t['status']=='exact' for t in x['comparisons']) or k['triage'].get('extra')
             or re.search(r'positive|sanction|pep|confirmed|escalat',k.get('provider_classification') or '',re.I)):
@@ -222,7 +230,7 @@ def eligible(p,k,cfg,env):
     if [v.isdigit() for v in a]!=[v.isdigit() for v in b]:
         return False
     d=attrs['dob'][0]
-    birth,other=_date(p['dob']),_date(d['value'])
+    birth,other=_date(p.get('dob')),_date(d['value'])
     if not re.fullmatch(r'(?:date of birth|dob)\s*:\s*'+re.escape(d['value']),d.get('evidence',''),re.I):
         return False
     if not birth or not other or abs(birth.year-other.year)<cfg['year_gap'] or (birth.month,birth.day)==(other.month,other.day):
@@ -240,12 +248,15 @@ def focus(k, x):
     parent = next((v for v in x['comparisons'] if v['parent_difference'] or
                    (v['key'] in ('father_name','mother_name') and v['status']=='contradictory')), None)
     timed = next((v for v in x['timeline'] if v['concern']), None)
+    extra = x.get('extra_name')
     clues = []
     if timed:
         age = 'Before birth' if timed['age']=='Before birth' else 'Age '+timed['age']
         clues.append(f"{age} in {timed['date']}. {timed['description']}")
     if parent:
         clues.append(f"{parent['label']} differs. Customer record: {parent['customer']}. Report: {parent['listed']}.")
+    if extra:
+        clues.append(extra['reason'])
     if x['conflicts']:
         clues.append('Conflicting ' + ', '.join(x['conflicts']) + '.')
     if k['review']['complete']:
@@ -256,6 +267,8 @@ def focus(k, x):
         bucket = 'review'
     elif x['flags'] or x['age_concern']:
         bucket = 'sensitive'
+    elif extra and extra['alias']:
+        bucket = 'review'
     elif clues:
         bucket = 'differences'
     elif x['code']=='potential':
@@ -281,6 +294,7 @@ def focus(k, x):
     if decision.get('review_status') in ('Awaiting supervisor approval','Returned to analyst'):
         reason = decision['review_status'] + '. ' + reason
     return dict(bucket=bucket, reason=reason, priority=priority, parent=bool(parent), chronology=bool(timed),
+                extra_name=extra,
                 page=timed.get('page') if timed else parent['evidence'][0].get('page') if parent else None)
 
 
@@ -300,6 +314,7 @@ def annotate(profile,records,cfg):
                     'excluded' if x['code'] in ('auto','excluded') else 'followup')
         x['next']=k['review']['next']
         x['focus']=focus(k,x)
+        x['focus']['country']=context.country_view(profile,k,x)
 
 
 def run(svc,cid,reason,allow=True):
@@ -340,6 +355,8 @@ def run(svc,cid,reason,allow=True):
                     v=env['documents'][k['document_id']]
                     rationale=('Rule '+context.VERSION+' · Independently verified birth dates and permanent identifiers in '+
                         cfg['scheme']+' differ. No matching strong field. Report record '+str(ref)+'.')
+                    if x.get('extra_name'):
+                        rationale+=' '+x['extra_name']['reason']+' The exclusion is based on the verified identifiers.'
                     details=dict(version=context.VERSION,policy=cfg,customer_proof=env['proof']['event_id'],
                         provider_proof=v['event_id'],screen=env['screen'],research=env['search'],revision=k['review_revision'],
                         grade=x['grade'],by=analyst(),verified_by=[env['proof']['by'],v['by']])

@@ -269,7 +269,12 @@ export default function MatchCenter({ id }: { id?: number }) {
             <button className="btn sm icon" aria-label="Previous record" title="Previous · Alt + Up" disabled={idx<1} onClick={()=>move(-1)}><ChevronLeft size={16}/></button>{idx+1} of {list.length}<button className="btn sm icon" aria-label="Next record" title="Next · Alt + Down" disabled={idx===list.length-1} onClick={()=>move(1)}><ChevronRight size={16}/></button></div>
           <div className="small muted">Customer · {c.profile.full_name} &nbsp; / &nbsp; Record #{cand.seq} · {cand.document_name || 'Manual entry'}</div>
           <p><b>Why it appeared</b> &nbsp; {cand.triage.detail||a.preliminary.rationale}</p>
-          {(cand.resolution?.focus?.parent||cand.resolution?.focus?.chronology)&&<Alert tone="warn">
+          {cand.resolution?.focus?.country?.summary&&<div className="small">
+            <strong>{cand.resolution.focus.country.summary}</strong>
+            {cand.resolution.focus.country.sources.map((v:any,i:number)=><div key={i}>{v.label} · {v.value} {v.page&&
+              <button className="btn sm" onClick={()=>evidence(cand.document_id,v.page)}>p. {v.page}</button>}</div>)}
+          </div>}
+          {(cand.resolution?.focus?.parent||cand.resolution?.focus?.chronology||cand.resolution?.focus?.extra_name)&&<Alert tone="warn">
             {cand.resolution.focus.reason} {cand.resolution.focus.page&&<button className="btn sm" onClick={()=>evidence(cand.document_id,cand.resolution.focus.page)}>Check page {cand.resolution.focus.page}</button>}
           </Alert>}
           {cand.triage.check_boundary&&<Alert tone="warn">Earlier extraction includes text from another entry. Verify the record boundary on the original page before deciding.</Alert>}

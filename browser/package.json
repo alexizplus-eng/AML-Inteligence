@@ -1,0 +1,10 @@
+{
+  "name": "aml-offline-screening",
+  "private": true,
+  "dependencies": {
+    "@embedpdf/pdfium": "2.15.1",
+    "@tesseract.js-data/eng": "1.0.0",
+    "pyodide": "314.0.8",
+    "tesseract.js": "7.0.0"
+  }
+}
