@@ -226,7 +226,7 @@ export function ResolutionPanel({c,k,evidence,refresh}:any){
     {err&&!loaded&&<Alert tone="bad">{err}</Alert>}
     {x.comparisons.length>0&&<div className="compare-wrap"><table className="tbl"><thead><tr><th>Detail</th><th>Customer</th><th>Listed person</th><th>Interpretation</th></tr></thead><tbody>
       {x.comparisons.map((v:any)=><tr key={v.key}><td>{v.label}</td><td>{v.customer||'—'}</td><td>{v.listed||'—'} {v.evidence.map((s:any,i:number)=>s.page?<button key={i} className="pg" onClick={()=>evidence(k.document_id,s.page,s.quote)}>p.{s.page}</button>:null)}</td><td>{v.why}</td></tr>)}</tbody></table></div>}
-    {x.timeline.map((v:any,i:number)=><div className="next-action" key={i}><b>{v.date} · {Number(v.age)<0?'Before birth':'Age '+v.age}</b>{v.description} {v.basis} {v.page&&<button className="pg" onClick={()=>evidence(k.document_id,v.page,v.quote)}>p.{v.page}</button>}</div>)}
+    {x.timeline.map((v:any,i:number)=><div className="next-action" key={i}><b>{v.date} · {v.age==='Before birth'||Number(v.age)<0?'Before birth':'Age '+v.age}</b>{v.description} {v.basis} {v.page&&<button className="pg" onClick={()=>evidence(k.document_id,v.page,v.quote)}>p.{v.page}</button>}</div>)}
     {refs.length>0&&<details><summary>{refs.length} related public leads</summary>{refs.map((v:any)=><p key={v.id}><a href={v.url} target="_blank" rel="noreferrer">{v.title}</a> · {v.source} · unverified</p>)}</details>}
     <details className="section" onToggle={e=>{if(e.currentTarget.open&&!loaded){done(true);api.get(path+'/resolution').then(history).catch(e=>error(e.message))}}}>
       <summary>Rules, history and overrides</summary>

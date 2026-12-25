@@ -141,7 +141,7 @@ export default function NewInvestigation() {
         </form>
         {fromRegister && <div style={{ marginBottom: 10 }}><Alert tone="info">Filled from the customer register (account {fromRegister}){riskLevel ? `; register risk rating: ${riskLevel}` : ''}. Check anything you change against the KYC file.</Alert></div>}
         <form onSubmit={e => { e.preventDefault(); submit() }} className="grid g2">
-          {fields.filter(([k])=>more||['full_name','customer_ref','dob','nationalities','registration_number','jurisdiction'].includes(k)).map(([k, label, req, hint]) => <Field key={k} label={label} required={!!req} hint={hint as string | undefined} style={k === 'address' ? { gridColumn: '1 / -1' } : undefined}>
+          {fields.filter(([k])=>more||['full_name','customer_ref','dob','father_name','mother_name','nationalities','residence_country','registration_number','jurisdiction'].includes(k)).map(([k, label, req, hint]) => <Field key={k} label={label} required={!!req} hint={hint as string | undefined} style={k === 'address' ? { gridColumn: '1 / -1' } : undefined}>
             <input className="input" value={p[k] || ''} onChange={e => set(k, e.target.value)} required={!!req} autoComplete="off" />
           </Field>)}
           <button type="button" className="btn sm" style={{gridColumn:'1 / -1',justifySelf:'start'}} aria-expanded={more} onClick={()=>setMore(!more)}>{more?'Hide additional details':'More customer details'}</button>

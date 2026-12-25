@@ -1735,6 +1735,10 @@ def create_app(data_dir=None, token=None, allowed_hosts=None, on_shutdown=None, 
     def spa(path: str):
         if path.startswith('api/'):
             raise HTTPException(404)
+        # Direct HTML entry points need the same runtime mode and session
+        # handling as the site root. Never serve the raw template here.
+        if path in ('index.html', 'AML_Intelligence.html'):
+            path = ''
         target = (web / path).resolve()
         if path and target.is_file() and web.resolve() in target.parents:
             return FileResponse(target)

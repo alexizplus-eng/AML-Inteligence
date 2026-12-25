@@ -42,7 +42,21 @@ OCR depends on installed Windows or Tesseract language packs. The optional local
 
 Close the previous version and use the same Windows account and workspace. Open **Cases**, select the customer and choose **Review matches**. You can reopen an existing import directly. Keep the original file and check the case reference.
 
-**Matches** lists potential and confirmed identities. Select a record to compare it with the customer, or a page to see the original. Select **View table** to return. Full name only means a normalized name or alias agrees without enough corroboration.
+After a successful PDF import, open **Match review** to return to the screening summary at any time. The counts show records, including records in collapsed groups. Each record keeps its own source and review history.
+
+1. Start with **Review first**. Choose **Compare** to check the customer and the listed person side by side. Open the page reference and verify each matching or conflicting value. Select **Screening summary** to return.
+2. Check **Risk flags** even when the dates look unlikely. A person born in 2002 would have been seven or eight in 2010. Read the source to see whether the position belonged to a relative. The summary distinguishes an appointment from a publication date where the report makes that distinction clear.
+3. Open **Differences** to check conflicting details. A shared given name can hide a different family name. A spelling variant may also explain a difference. A phrase such as “son of” does not always identify which parent is meant.
+4. Expand **Name only** to inspect similar records individually or use **Review a group** to request evidence. No decision is copied just because two names look alike.
+5. **Positive matches** contains confirmed identities. **Excluded** contains completed exclusions. Check outstanding records before closing the case.
+
+Use **Check ID document** for an optional scan. Select the document type and the language printed on the document. Choose **Add file**, verify the extracted fields against the original, tick the fields to apply and confirm. **Use verified fields and recheck** updates the comparison. Earlier decisions may reopen.
+
+For Google research, an administrator can save the Serper key and enable **Google via Serper** under **API management → Research connectors**. Offline mode must be off. Review the search terms after import or choose **Check Google**. Cancel to send nothing. Approval covers up to eight displayed queries at a time. The service may charge per query. Check the remaining count for additional batches. Identical queries are reused for the same unchanged case within 24 hours.
+
+Open each relevant link to verify the original source. Links are unverified leads. A shared name plus a detail such as a country or dated role can bring a record back into **Review first**. An empty or unavailable search cannot clear anyone. Google report searches are separate from any customer research required by policy.
+
+Choose **All review tools** for the detailed queues. **Matches** lists potential and confirmed identities. Select a record to compare it with the customer, or a page to see the original. Select **View table** to return. Full name only means a normalized name or alias agrees without enough corroboration.
 
 **Other checks** groups name-only leads, different details and open reviews. **Priority** is a filter across the open records, including sensitive wording and possible page-boundary problems. These counts overlap with the other tabs. Check the original listing and any risk flags. A listed country alone cannot establish citizenship.
 

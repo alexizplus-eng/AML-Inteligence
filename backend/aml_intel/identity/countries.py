@@ -2,6 +2,7 @@
 
 Unknown values are returned folded and unchanged so they can still be compared textually.
 """
+import re
 from .normalize import normalize_name
 
 _DATA = """AF|AFG|Afghanistan|afghan
@@ -243,3 +244,108 @@ def canonical(value):
 def display(value):
     code = to_code(value)
     return f'{NAMES[code]} ({code})' if code else str(value)
+
+
+_EVENT = re.compile(
+    r'^(?:(?:incident|offen[cs]e|event|crime)\s+(?:country|location)|'
+    r'country of (?:the )?(?:incident|offen[cs]e|event|crime))\s*:\s*(.{1,120})$', re.I)
+_KEEP = re.compile(
+    r'\b(?:peps?|politically exposed|senior political|public official|money laundering|'
+    r'bribery|corruption|trafficking|organi[sz]ed crime|extremis\w*|designation|designated|'
+    r'κυρωσ\w*|τρομοκρα\w*)\b',re.I)
+
+
+def _parts(value):
+    """Keep unknown components. A partly decoded list must never look disjoint."""
+    for v in (value if isinstance(value,(list,tuple)) else [value]):
+        v=str(v or '').strip()
+        if not v:
+            continue
+        parts=[v] if to_code(v) else re.split(r'[;|,\n/]+',v)
+        for item in parts:
+            item=item.strip()
+            if not item:
+                continue
+            # Providers may give both the country and its ISO code in brackets.
+            m=re.fullmatch(r'(.+?)\s*\(([A-Za-z]{2,3})\)',item)
+            if m and to_code(m[1]) and to_code(m[1])==to_code(m[2]):
+                item=m[1]
+            yield None if item.casefold() in ('na','n/a','n.a.','unknown','none') else to_code(item)
+
+
+def _country_list(codes):
+    return ', '.join(sorted(NAMES[c] for c in codes if c))
+
+
+def country_view(profile,k,x,lines):
+    """A display order, deliberately independent of scoring, decisions and approval."""
+    customer=set()
+    person=profile.get('subject_type')!='corporate'
+    keys=('nationalities','residence_country') if person else ('jurisdiction','residence_country')
+    for key in keys:
+        customer.update(_parts(profile.get(key)))
+    primary=customer-{None}
+    if not primary:
+        return dict(route='off',status='unknown',customer='',summary='',sources=[])
+
+    # Birth and incident countries are supplemental connections. Never infer
+    # citizenship or residence from a city, a surname or an article's publisher.
+    links=primary.copy()
+    if person:
+        for key in ('birth_country','place_of_birth'):
+            links.update(c for c in _parts(profile.get(key)) if c)
+    codes=set()
+    sources=[]
+    def add(label,value,page,supplement=False):
+        found=set(_parts(value))
+        if supplement and not found-{None}:
+            return
+        codes.update(found)
+        if found:
+            source=dict(label=label,value=str(value)[:180],page=page)
+            if source not in sources:
+                sources.append(source)
+    attrs=k.get('attributes',{})
+    for key,label in (('nationality','Citizenship'),('residence','Country / location'),
+                      ('address_country','Address country'),('jurisdiction','Jurisdiction'),
+                      ('birth_country','Birth country'),('place_of_birth','Birthplace'),
+                      ('incident_country','Incident country'),('event_country','Event country')):
+        for v in attrs.get(key,[]):
+            add(label,v['value'],v.get('page'),key in ('birth_country','place_of_birth'))
+    for line in lines:
+        m=_EVENT.fullmatch(line.get('text','').strip())
+        if m:
+            add('Event location',m[1],line.get('page'))
+
+    known=codes-{None}
+    shared=links & known
+    primary_source=any(s['label'] not in ('Birth country','Birthplace') for s in sources)
+    status=('same' if shared else 'unknown' if None in customer or None in codes or not known or not primary_source else 'different')
+    customer_text=_country_list(links)
+    if shared:
+        summary='Shared country · '+_country_list(shared)
+    elif status=='unknown':
+        summary='Country unclear · '+(_country_list(known) or 'No reliable country in the record')
+        if None in customer:
+            summary+=' · Check the customer country fields'
+    else:
+        summary='Different countries · Customer '+customer_text+' / Report '+_country_list(known)
+    risk=' '.join([str(k.get('provider_classification') or ''),*(line.get('text','') for line in lines),
+                   *(str(v['value']) for field in ('risk_category','reason_listed','occupation','notes','associations')
+                     for v in attrs.get(field,[]))])
+    if x['focus']['priority']:
+        keep='Priority alert in any country'
+    elif x['strong'] or x['partials'] or x['additional'] or x['code'] in ('potential','positive'):
+        keep='Supporting identity evidence'
+    elif (x['age_concern'] or _KEEP.search(risk) or x.get('senior') or
+          x.get('context',{}).get('office_date')):
+        keep='Role, date or risk alert'
+    elif (k.get('warnings') or k.get('decision') or k.get('draft') or k.get('finding_count') or
+          k.get('links') or k['triage'].get('check_boundary') or k.get('history') or k.get('parent_ids')):
+        keep='Review in progress or evidence needs verification'
+    else:
+        keep=''
+    if keep and status!='same':
+        summary+=' · '+keep
+    return dict(status=status,route='main' if keep or shared else 'other' if status=='different' else 'unclear',
+                customer=customer_text,summary=summary,sources=sources)

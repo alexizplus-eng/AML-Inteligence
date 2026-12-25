@@ -45,6 +45,12 @@ def test_sign_in_session_csrf_and_logout(tmp_path, monkeypatch):
     st = anon.get('/api/auth/status').json()
     assert st['mode'] == 'web' and st['user'] is None and not st['first_run']
     assert anon.get('/api/cases').status_code == 401
+    for path in ('/AML_Intelligence.html', '/index.html'):
+        page = anon.get(path)
+        assert page.status_code == 200 and 'aml-mode" content="web"' in page.text
+        assert '__AML_' not in page.text
+        assert anon.get('/api/cases').status_code == 401
+    assert anon.get('/unrecognised.html').status_code == 404
     assert anon.get('/').status_code == 200 and 'aml-mode" content="web"' in anon.get('/').text   # the sign-in page itself is public
     c = login(app)
     assert c.get('/api/auth/status').json()['user']['role'] == 'Analyst'

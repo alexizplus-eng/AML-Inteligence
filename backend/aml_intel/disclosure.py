@@ -58,7 +58,7 @@ class Disclosures:
             self._items[did] = dict(user=analyst(), action=action, key=_key(action, case_id, params), expires=t + TTL, preview=preview)
         return dict(preview, id=did, expires_in_seconds=TTL)
 
-    def consume(self, did, action, case_id, params, db):
+    def consume(self, did, action, case_id, params, db, *, conn=None):
         with self._lock:
             d = self._items.pop(did or '', None)
         if not d or d['expires'] < time.time():
@@ -69,13 +69,14 @@ class Disclosures:
         db.audit('disclosure.accepted', case_id, {'action': action, 'destinations': [x['destination'] for x in p['items']],
                                                   'hosts': sorted({h for x in p['items'] for h in x['hosts']}),
                                                   'fields_sent': sorted({f['field'] for x in p['items'] for f in x['data']}),
-                                                  'values_sha256': p['values_sha256']})
+                                                  'values_sha256': p['values_sha256']}, conn=conn)
         return p
 
     # ------------------------------------------------------------------ previews
     def preview(self, action, svc, case_id, params, settings):
         from .research.proactive import preview
-        build = {'customer_research': preview, 'research': self._research, 'source_ages': self._source_ages, 'ai_review': self._ai_review,
+        from .research.report import preview as report_preview
+        build = {'report_research': report_preview, 'customer_research': preview, 'research': self._research, 'source_ages': self._source_ages, 'ai_review': self._ai_review,
                  'assistant': self._assistant,
                  'sanctions': self._sanctions, 'criteria': self._criteria, 'bulk': self._bulk,
                  'ubo_find': self._ubo_find, 'ubo_registry': self._ubo_registry, 'ubo_sanctions': self._ubo_sanctions, 'ubo_research': self._ubo_research}.get(action)

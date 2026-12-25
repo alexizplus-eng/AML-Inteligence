@@ -1,0 +1,36 @@
+.screen-focus{height:100%;overflow:auto;color:var(--ink);background:var(--bg);padding:clamp(14px,2.4vw,36px)}
+.screen-inner{max-width:1410px;margin:auto;display:grid;gap:18px}
+.screen-inner p{margin:5px 0 0;overflow-wrap:anywhere}
+.screen-title,.screen-search,.screen-work,.screen-line{display:grid;align-items:center;gap:18px}
+.screen-title{grid-template-columns:minmax(0,1fr) auto}
+.screen-title h1{font-size:clamp(22px,2.2vw,30px);margin:0;overflow-wrap:anywhere}
+.screen-search{grid-template-columns:auto minmax(0,1fr) auto;padding:15px 20px}
+.screen-search>svg,.screen-source{color:var(--brand)}
+.screen-work{grid-template-columns:220px minmax(0,1fr);align-items:start}
+.screen-work nav{display:grid;gap:5px;position:sticky;top:0}
+.screen-work nav button{border:1px solid transparent;border-radius:9px;color:var(--muted);background:transparent;text-align:left;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;padding:11px 12px;gap:8px;cursor:pointer}
+.screen-work nav button b{font-variant-numeric:tabular-nums}
+.screen-work nav button:hover{border-color:var(--border-strong)}
+.screen-work nav [aria-pressed=true]{color:var(--brand-600);background:var(--brand-50);border-color:var(--brand)}
+.screen-tools,.screen-cluster summary,.screen-line{padding:18px 22px}
+.screen-tools h2{margin:0}
+.screen-tools .input{margin-top:12px}
+.screen-line,.screen-cluster{border-top:1px solid var(--border);overflow-wrap:anywhere}
+.screen-line{grid-template-columns:minmax(155px,30%) minmax(0,1fr) auto;font-size:14px}
+.screen-line strong{font-size:15px}
+.screen-cluster summary{cursor:pointer}
+.screen-cluster small{color:var(--brand)}
+.screen-source{display:block;text-decoration:underline;overflow-wrap:anywhere;margin-top:8px}
+.screen-list>.btn{margin:18px}
+@media(max-width:1150px){
+ .screen-work,.screen-title{grid-template-columns:1fr}
+ .screen-work nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .screen-work nav button{padding:9px}
+}
+@media(max-width:760px){
+ .screen-line,.screen-search{grid-template-columns:1fr;gap:10px}
+ .screen-work nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .screen-search>svg{display:none}
+ .screen-line,.screen-cluster summary,.screen-tools{padding:15px}
+ .screen-focus{height:auto}
+}

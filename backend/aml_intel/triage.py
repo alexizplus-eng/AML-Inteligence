@@ -8,7 +8,11 @@ from .identity.normalize import canonical_token, name_tokens
 from .ingestion.providers import bridger_fields, CAND_HDR
 from .review import review_state
 
-SENSITIVE = re.compile(r'sanction|terror|watch.?list|proliferation|wanted|\b(?:sdn|ofac|interpol)\b', re.I)
+SENSITIVE = re.compile(
+    r'sanction|terror|watch.?list|proliferation|wanted|asset[\s_-]+freez|frozen assets|'
+    r'κυρ[ωώ]σ|τρομοκρα|террор|санкци|إرهاب|ارهاب|عقوبات|'
+    r'(?<![a-z0-9])(?:sdn|ofac|interpol|ofsi|unsc?[ -]?1267|unsc|isil|isis|daesh|'
+    r'al[ -]?qa[e]?da|counter[\s_-]?terrorism|terrorist financing|cft)(?![a-z0-9])', re.I)
 TITLES = {
     'positive': 'Positive Match',
     'possible': 'Analyst follow-up',
@@ -108,9 +112,10 @@ def assess(profile, k):
     contaminated = bool(own and len(own) < len(k.get('lines', [])) and any(
         l['text'].startswith('Reason Listed:') for l in k['lines'][:k['lines'].index(own[0])]))
     fields = () if contaminated else ('reason_listed', 'risk_category', 'notes')
-    signals = [v['value'] for field in fields for v in _values(k, field)]
+    signals = [v['value'] for field in fields+('occupation','associations','programme','program','designation') for v in _values(k, field)]
     sensitive = any(SENSITIVE.search(v) for v in signals) or bool(SENSITIVE.search(str(k.get('provider_classification') or '')))
-    risk_line = next((l for l in own if 'http' not in l['text'].lower() and SENSITIVE.search(l['text'])),None)
+    record_lines=own if (k.get('provider_claims') or {}).get('provider')=='Bridger Insight XG' else k.get('lines',[])
+    risk_line = next((l for l in record_lines if SENSITIVE.search(l.get('text',''))),None)
     sensitive = sensitive or bool(risk_line) or contaminated
     strong = [r for key, r in rows.items() if key != 'entity_type' and r.get('strength') == 'strong'
               and r['status_key'] in ('exact', 'partial', 'variation')]

@@ -6,6 +6,10 @@ from . import open_web as ow
 
 def query(name,key,adverse=False):
     q=ow.quoted(name)+(' '+ow.TOPICS['Financial crime'] if adverse else '')
+    return search(q,key)
+
+
+def search(q,key):
     req=Request('https://google.serper.dev/search',data=json.dumps({'q':q,'num':10}).encode(),headers={'X-API-KEY':key,'Content-Type':'application/json','Accept':'application/json'},method='POST')
     try:
         with build_opener(ow.NoRedirect()).open(req,timeout=25) as response:raw=response.read(2_000_001)

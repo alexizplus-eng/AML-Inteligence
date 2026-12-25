@@ -109,7 +109,11 @@ def crosslinks(lead,records):
     links=[]
     for k in records:
         name=normalize_name(k['name'])
-        if len(name)<5 or ' '+name+' ' not in text:
+        variants=[name]
+        if k['name'].count(',')==1:
+            family,given=k['name'].split(',')
+            variants.append(normalize_name(given+' '+family))
+        if len(name)<5 or not any(' '+n+' ' in text for n in variants):
             continue
         hits=[]
         for field in ('place_of_birth','nationality','residence','occupation','associations'):
@@ -117,6 +121,12 @@ def crosslinks(lead,records):
                 term=normalize_name(v['value'])
                 if len(term)>=4 and ' '+term+' ' in text:
                     hits.append(field)
+        for event in (k.get('resolution') or {}).get('timeline',[]):
+            if event.get('quote') and event.get('date') and event['date'] in text:
+                from ..identity.context import OFFICE
+                role=OFFICE.search(event['quote'])
+                if role and ' '+normalize_name(role[0])+' ' in text:
+                    hits.append('dated position')
         if hits:
             links.append(dict(candidate_id=k['id'],seq=k['seq'],fields=list(set(hits))))
     return links

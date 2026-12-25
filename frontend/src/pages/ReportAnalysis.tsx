@@ -14,6 +14,8 @@ export default function ReportAnalysis({ id }: { id?: number }) {
   const [viewDoc, setViewDoc] = useState<any>(null)
   const [manual, setManual] = useState(false)
   const ref = useRef<HTMLInputElement>(null)
+  const active = useRef(id)
+  useEffect(()=>{active.current=id;return ()=>{active.current=undefined}},[id])
   const toast = useToast()
   const [issue,report]=useState('')
   const [uploading,start]=useState(false)
@@ -27,14 +29,19 @@ export default function ReportAnalysis({ id }: { id?: number }) {
     try {
       const j = await api.post(`/cases/${id}/documents`, fd); setJob(j)
       const done = await waitJob(j.id, setJob)
+      if(active.current!==id)return
       await load()
+      if(active.current!==id)return
       const results=Array.isArray(done.result)?done.result:[]
       if(done.status!=='completed'||results.length!==files.length||results.some((r:any)=>r.error)){
         report('Some reports could not be processed. Check the files listed below and retry only missing reports.');return
       }
       const n=results.reduce((a:number,r:any)=>a+Number(r.candidates||0),0)
       if(!n)report('No records were detected. Check the original PDF and add any missed candidates manually.')
-      else toast(n+' records extracted. Check them against the original.','ok')
+      else {
+        toast(n+' records compared. Review the evidence.','ok')
+        go('match/'+id+'?screen=import')
+      }
     } catch(e:any){ report(e.message);await load() } finally {start(false)}
   }
   useEffect(() => { load(); const p = id ? takePending(id) : null; if (p) upload(p.files, p.ocr) }, [id])

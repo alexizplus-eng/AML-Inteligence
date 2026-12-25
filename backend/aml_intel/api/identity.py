@@ -122,6 +122,21 @@ def install(app,svc,jobs,disclosures,settings,current_role):
             resolution.event(svc,c,cid,'override',dict(decision=latest['id'],reason=note),kid)
         return svc.get_candidate(cid,kid)
 
+    @app.post('/api/cases/{cid}/report-research')
+    def report_research(request:Request,cid:int,payload:dict=Body(...)):
+        from ..research import report
+        owner(request,cid)
+        params = dict(token=payload.get('token'))
+        with svc.db.tx() as c:
+            svc._require_open(cid)
+            plan = report.checked_plan(svc, cid, params, settings())
+            disclosures.consume(payload.get('disclosure_id'), 'report_research', cid, params, svc.db, conn=c)
+            start = resolution.event(svc, c, cid, 'report_search_started',
+                dict(snapshot=plan['snapshot'], queries=plan['batch'], provider=report.PROVIDER))
+            resolution.invalidate(svc,c,cid,'Report research started. Check the source results before closure.')
+        return jobs.submit('report_research',lambda job:report.execute(svc,cid,plan,start,job),
+                           cid,'Check report names on Google').as_dict()
+
     @app.post('/api/cases/{cid}/customer-research')
     def customer_research(request:Request,cid:int,payload:dict=Body(...)):
         owner(request,cid)

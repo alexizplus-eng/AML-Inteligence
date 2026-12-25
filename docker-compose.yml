@@ -5,7 +5,7 @@
 services:
   app:
     build: .
-    image: aml-intelligence:1.7.0
+    image: aml-intelligence:2.5.1-web
     restart: unless-stopped
     env_file: .env
     environment:
